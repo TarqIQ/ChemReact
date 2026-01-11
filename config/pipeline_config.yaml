@@ -1,0 +1,117 @@
+# ChemReact Pipeline Configuration
+# config/pipeline_config.yaml
+
+# Data Sources
+data_sources:
+  ord:
+    enabled: true
+    path: "data/raw/ord"
+    limit: 100000  # null for no limit
+    
+  rxno:
+    enabled: true
+    path: "data/ontologies/rxno.owl"
+    
+  chemspider:
+    enabled: false  # Requires API key
+    api_key: null
+    max_compounds: 10000
+    
+  organic_syntheses:
+    enabled: true
+    max_procedures: 1000
+    cache_dir: "data/raw/orgsyn"
+    
+  sample_data:
+    enabled: true  # Use for testing
+    path: "data/raw/sample_reactions.json"
+
+# Ontologies
+ontologies:
+  reagents: "data/ontologies/reagent_ontology.json"
+  solvents: "data/ontologies/solvent_taxonomy.json"
+  mechanisms: "data/ontologies/mechanism_taxonomy.json"
+
+# Processing Options
+processing:
+  molecule_standardization:
+    enabled: true
+    use_opsin: false  # OPSIN not installed by default
+    use_rdkit: true
+    
+  atom_mapping:
+    enabled: true
+    method: "rxnmapper"  # or "indigo"
+    confidence_threshold: 0.7
+    
+  template_extraction:
+    enabled: true
+    radius: 1
+    method: "chython"  # or "rdchiral"
+    
+  mechanism_classification:
+    enabled: false  # Requires MechFinder model
+    model_path: "models/mechfinder"
+    
+  condition_annotation:
+    enabled: true
+    use_cear: false  # CEAR not installed by default
+    use_regex: true
+    
+  property_scoring:
+    enabled: true
+    yasascore:
+      enabled: false  # Requires YaSAScore model
+      model_path: "models/yasascore"
+    greenness:
+      enabled: true
+
+# Neo4j Configuration
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "password"
+  database: "neo4j"
+  
+  # Batch processing
+  batch_size: 1000
+  
+  # Index creation
+  create_indexes: true
+  create_constraints: true
+  
+  # Similarity edges
+  similarity:
+    enabled: true
+    threshold: 0.7
+    method: "tanimoto"
+    metric: "morgan_fingerprint"
+
+# Output Configuration
+output:
+  intermediate_files:
+    save: true
+    directory: "data/processed"
+    format: "csv"  # csv or parquet
+    
+  logs:
+    directory: "logs"
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+    
+  statistics:
+    save: true
+    path: "output/kg_statistics.json"
+
+# Performance
+performance:
+  n_workers: 4  # Parallel processing
+  chunk_size: 10000
+  memory_limit: "16GB"
+  
+# Advanced Options
+advanced:
+  skip_existing: true  # Skip if output exists
+  resume_from_checkpoint: false
+  checkpoint_interval: 10000
+  validate_smiles: true
+  remove_duplicates: true
