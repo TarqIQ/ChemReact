@@ -1,0 +1,4 @@
+template_id,reaction_class,count,avg_yield,example_reactions
+template_nan,,750,47.25396103896104,"['ord-56b1f4bfeebc4b8ab990b9804e798aa7', 'ord-1169cbe9fa064a879ac34b2e524a4e69', 'ord-13992005c22d4673aa802b5e140076e8', 'ord-a36b48917c9942d1a34637511773ee1f', 'ord-5fc624fd97b7430eafbe8dcc049d170b', 'ord-c34e3f2a76e4462999414a169b276944', 'ord-5853dba403864121802609ae67a6fbe4', 'ord-0c597cbe4940491092243bda6c97b98c', 'ord-b3c4a680709749268aeba07b670223ef', 'ord-fa122fe6774f45c5b7a107c1460052d3']"
+template_esterification,esterification,1,85.0,['sample_001']
+template_heck,heck,1,72.0,['sample_002']

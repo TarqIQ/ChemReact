@@ -1,0 +1,65 @@
+{
+  "water": {
+    "canonical": "water",
+    "variants": ["H2O", "water", "aqueous"],
+    "green_score": 10,
+    "polarity": "polar",
+    "protic": true
+  },
+  "ethanol": {
+    "canonical": "ethanol",
+    "variants": ["EtOH", "ethanol", "ethyl alcohol"],
+    "green_score": 8,
+    "polarity": "polar",
+    "protic": true
+  },
+  "methanol": {
+    "canonical": "methanol",
+    "variants": ["MeOH", "methanol", "methyl alcohol"],
+    "green_score": 7,
+    "polarity": "polar",
+    "protic": true
+  },
+  "acetone": {
+    "canonical": "acetone",
+    "variants": ["acetone", "propanone"],
+    "green_score": 6,
+    "polarity": "polar",
+    "protic": false
+  },
+  "THF": {
+    "canonical": "tetrahydrofuran",
+    "variants": ["THF", "tetrahydrofuran", "oxolane"],
+    "green_score": 4,
+    "polarity": "polar",
+    "protic": false
+  },
+  "DCM": {
+    "canonical": "dichloromethane",
+    "variants": ["DCM", "dichloromethane", "methylene chloride", "CH2Cl2"],
+    "green_score": 2,
+    "polarity": "polar",
+    "protic": false
+  },
+  "DMF": {
+    "canonical": "N,N-dimethylformamide",
+    "variants": ["DMF", "dimethylformamide", "N,N-dimethylformamide"],
+    "green_score": 3,
+    "polarity": "polar",
+    "protic": false
+  },
+  "toluene": {
+    "canonical": "toluene",
+    "variants": ["toluene", "methylbenzene"],
+    "green_score": 5,
+    "polarity": "nonpolar",
+    "protic": false
+  },
+  "hexane": {
+    "canonical": "hexane",
+    "variants": ["hexane", "n-hexane"],
+    "green_score": 5,
+    "polarity": "nonpolar",
+    "protic": false
+  }
+}

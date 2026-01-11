@@ -1,0 +1,1529 @@
+2026-01-12 01:31:13,023 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,023 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:31:13,024 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,024 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:31:13,034 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:31:13,034 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:31:13,035 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:31:13,042 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,043 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:31:13,043 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,043 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:31:13,054 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:31:13,055 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,056 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:31:13,056 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,056 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:31:13,056 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:31:13,056 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,058 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:31:13,058 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,058 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:31:13,059 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,059 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:31:13,060 - __main__ - INFO - ============================================================
+2026-01-12 01:31:13,060 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:31:15,132 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:31:15,224 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:31:15,344 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:31:15,516 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:31:15,615 - __main__ - INFO - ============================================================
+2026-01-12 01:31:15,615 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:31:15,615 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,580 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,581 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:32:22,581 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,581 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:32:22,581 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:32:22,581 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:32:22,582 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:32:22,583 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,583 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:32:22,583 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,583 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:32:22,592 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:32:22,593 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,593 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:32:22,593 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,593 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:32:22,593 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:32:22,594 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,594 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:32:22,594 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,594 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:32:22,595 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,595 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:32:22,595 - __main__ - INFO - ============================================================
+2026-01-12 01:32:22,595 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:32:24,679 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:32:24,681 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:32:24,685 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:32:24,687 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:32:24,687 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:32:24,701 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:32:24,718 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:32:24,724 - __main__ - INFO - ============================================================
+2026-01-12 01:32:24,724 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:32:24,724 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,039 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,039 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:32:38,039 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,039 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:32:38,040 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:32:38,040 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:32:38,040 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:32:38,041 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,041 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:32:38,041 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,042 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:32:38,051 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:32:38,052 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,052 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:32:38,052 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,052 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:32:38,052 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:32:38,052 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,053 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:32:38,053 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,053 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:32:38,054 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,054 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:32:38,054 - __main__ - INFO - ============================================================
+2026-01-12 01:32:38,054 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:32:40,139 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:32:40,141 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:32:40,142 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:32:40,144 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:32:40,144 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:32:40,164 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:32:40,189 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:32:40,197 - __main__ - INFO - ============================================================
+2026-01-12 01:32:40,197 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:32:40,197 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,072 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,073 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:34:12,073 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,073 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:34:12,074 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:34:12,074 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:34:12,074 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:34:12,076 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,076 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:34:12,076 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,076 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:34:12,085 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:34:12,087 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,087 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:34:12,087 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,088 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:34:12,088 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:34:12,088 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,088 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:34:12,088 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,088 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:34:12,090 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,090 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:34:12,090 - __main__ - INFO - ============================================================
+2026-01-12 01:34:12,090 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:34:14,161 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:34:14,164 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:34:14,166 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:34:14,167 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:34:14,167 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:34:14,180 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:34:14,195 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:34:14,202 - __main__ - INFO - ============================================================
+2026-01-12 01:34:14,202 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:34:14,202 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,613 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:38:50,613 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:38:50,613 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:38:50,613 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,613 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:38:50,613 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,613 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:38:50,613 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:38:50,614 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:38:50,614 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:38:50,615 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,615 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:38:50,615 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,615 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:38:50,624 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:38:50,625 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,625 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:38:50,625 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,625 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:38:50,625 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:38:50,626 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,626 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:38:50,626 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,626 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:38:50,627 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,627 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:38:50,627 - __main__ - INFO - ============================================================
+2026-01-12 01:38:50,627 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:38:52,684 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:38:52,685 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:38:52,686 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:38:52,689 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:38:52,689 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:38:52,697 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:38:52,709 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:38:52,715 - __main__ - INFO - ============================================================
+2026-01-12 01:38:52,715 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:38:52,715 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,359 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:39:00,359 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:39:00,359 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:39:00,359 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,359 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:39:00,359 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,359 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:39:00,360 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:39:00,360 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:39:00,361 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:39:00,362 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,362 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:39:00,362 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,362 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:39:00,370 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:39:00,371 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,371 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:39:00,371 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,371 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:39:00,372 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:39:00,372 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,372 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:39:00,372 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,372 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:39:00,373 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,373 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:39:00,373 - __main__ - INFO - ============================================================
+2026-01-12 01:39:00,373 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:39:02,428 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:39:02,431 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:39:02,432 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:39:02,433 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:39:02,433 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:39:02,444 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:39:02,457 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:39:02,478 - __main__ - INFO - ============================================================
+2026-01-12 01:39:02,478 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:39:02,478 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,118 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:39:15,118 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:39:15,118 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:39:15,118 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,119 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:39:15,119 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,119 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:39:15,119 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:39:15,120 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:39:15,120 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:39:15,121 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,122 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:39:15,122 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,122 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:39:15,130 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:39:15,132 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,132 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:39:15,132 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,132 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:39:15,132 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:39:15,133 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,133 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:39:15,133 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,133 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:39:15,134 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,134 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:39:15,134 - __main__ - INFO - ============================================================
+2026-01-12 01:39:15,135 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:39:17,200 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:39:17,202 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:39:17,204 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:39:17,206 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:39:17,206 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:39:17,215 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:39:17,228 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:39:17,234 - __main__ - INFO - ============================================================
+2026-01-12 01:39:17,234 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:39:17,235 - __main__ - INFO - ============================================================
+2026-01-12 01:40:43,686 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:40:43,686 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:40:43,686 - __main__ - INFO - Downloading ord-data-98-000000.pb.gz from ORD...
+2026-01-12 01:40:44,161 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:40:44,161 - __main__ - WARNING - Could not download ord-data-98-000000.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:40:44,161 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:40:44,161 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:40:44,162 - __main__ - INFO - Downloading ord-data-98-000001.pb.gz from ORD...
+2026-01-12 01:40:44,597 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:40:44,597 - __main__ - WARNING - Could not download ord-data-98-000001.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:40:44,597 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:40:44,597 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:40:44,599 - __main__ - INFO - Downloading ord-data-98-000002.pb.gz from ORD...
+2026-01-12 01:40:45,074 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:40:45,074 - __main__ - WARNING - Could not download ord-data-98-000002.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:40:45,074 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:40:45,075 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:40:45,075 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:40:45,075 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:40:45,075 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,075 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:40:45,075 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,075 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:40:45,076 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:40:45,076 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:40:45,077 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:40:45,077 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:40:45,078 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:40:45,079 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,079 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:40:45,079 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,079 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:40:45,089 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:40:45,090 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,090 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:40:45,091 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,091 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:40:45,091 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:40:45,092 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,092 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:40:45,092 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,092 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:40:45,093 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,093 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:40:45,093 - __main__ - INFO - ============================================================
+2026-01-12 01:40:45,093 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:40:47,163 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:40:47,165 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:40:47,166 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:40:47,167 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:40:47,168 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:40:47,176 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:40:47,186 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:40:47,192 - __main__ - INFO - ============================================================
+2026-01-12 01:40:47,192 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:40:47,192 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,118 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:41:13,118 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:41:13,118 - __main__ - INFO - Downloading ord-data-98-000000.pb.gz from ORD...
+2026-01-12 01:41:13,254 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:41:13,254 - __main__ - WARNING - Could not download ord-data-98-000000.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:41:13,254 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:41:13,254 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:41:13,254 - __main__ - INFO - Downloading ord-data-98-000001.pb.gz from ORD...
+2026-01-12 01:41:13,360 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:41:13,360 - __main__ - WARNING - Could not download ord-data-98-000001.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:41:13,360 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:41:13,360 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:41:13,360 - __main__ - INFO - Downloading ord-data-98-000002.pb.gz from ORD...
+2026-01-12 01:41:13,460 - __main__ - ERROR - Download failed: HTTP Error 404: Not Found
+2026-01-12 01:41:13,460 - __main__ - WARNING - Could not download ord-data-98-000002.pb.gz: HTTP Error 404: Not Found
+2026-01-12 01:41:13,460 - __main__ - INFO - You can manually download ORD datasets from:
+2026-01-12 01:41:13,460 - __main__ - INFO -   https://github.com/Open-Reaction-Database/ord-data/releases
+2026-01-12 01:41:13,460 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:41:13,460 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:41:13,461 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,461 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:41:13,461 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,461 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:41:13,461 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:41:13,461 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:41:13,462 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:41:13,462 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:41:13,462 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:41:13,464 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,464 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:41:13,464 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,464 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:41:13,474 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:41:13,475 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,476 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:41:13,476 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,476 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:41:13,476 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:41:13,477 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,477 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:41:13,477 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,477 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:41:13,478 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,478 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:41:13,478 - __main__ - INFO - ============================================================
+2026-01-12 01:41:13,478 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:41:15,531 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:41:15,532 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:41:15,534 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:41:15,536 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:41:15,536 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:41:15,545 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:41:15,557 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:41:15,564 - __main__ - INFO - ============================================================
+2026-01-12 01:41:15,564 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:41:15,564 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,706 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:42:20,708 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:42:20,708 - __main__ - INFO - ORD dataset download:
+2026-01-12 01:42:20,708 - __main__ - INFO - ==================
+2026-01-12 01:42:20,708 - __main__ - INFO - 
+2026-01-12 01:42:20,708 - __main__ - INFO - The full ORD dataset is very large (100+ GB).
+2026-01-12 01:42:20,708 - __main__ - INFO - To use with this pipeline, download datasets from:
+2026-01-12 01:42:20,708 - __main__ - INFO - 
+2026-01-12 01:42:20,708 - __main__ - INFO -   GitHub:  https://github.com/Open-Reaction-Database/ord-data
+2026-01-12 01:42:20,708 - __main__ - INFO -   Zenodo:  https://zenodo.org/record/5902846
+2026-01-12 01:42:20,708 - __main__ - INFO - 
+2026-01-12 01:42:20,708 - __main__ - INFO - Steps to add ORD data:
+2026-01-12 01:42:20,708 - __main__ - INFO -   1. Download .pb.gz files from the above sources
+2026-01-12 01:42:20,708 - __main__ - INFO -   2. Place them in: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:42:20,708 - __main__ - INFO -   3. Run this script again
+2026-01-12 01:42:20,708 - __main__ - INFO - 
+2026-01-12 01:42:20,708 - __main__ - INFO - For testing with a smaller subset, download individual
+2026-01-12 01:42:20,708 - __main__ - INFO - reaction files and place them in the ord/ directory.
+2026-01-12 01:42:20,708 - __main__ - INFO - ==================
+2026-01-12 01:42:20,708 - __main__ - WARNING - Continuing with sample data only (6 reactions)
+2026-01-12 01:42:20,708 - __main__ - WARNING - To scale up, add ORD dataset files to the ord/ directory
+2026-01-12 01:42:20,708 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:42:20,708 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:42:20,708 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,708 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:42:20,708 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,708 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:42:20,708 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:42:20,709 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:42:20,709 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:42:20,709 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:42:20,709 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:42:20,711 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,711 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:42:20,711 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,711 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:42:20,720 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:42:20,721 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,721 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:42:20,721 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,721 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:42:20,721 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:42:20,722 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,722 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:42:20,722 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,722 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:42:20,723 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,723 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:42:20,723 - __main__ - INFO - ============================================================
+2026-01-12 01:42:20,723 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:42:22,791 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:42:22,793 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:42:22,795 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:42:22,796 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:42:22,796 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:42:22,804 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:42:22,813 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:42:22,819 - __main__ - INFO - ============================================================
+2026-01-12 01:42:22,819 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:42:22,819 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,372 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:42:34,373 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:42:34,373 - __main__ - INFO - ORD dataset download:
+2026-01-12 01:42:34,373 - __main__ - INFO - ==================
+2026-01-12 01:42:34,373 - __main__ - INFO - 
+2026-01-12 01:42:34,373 - __main__ - INFO - The full ORD dataset is very large (100+ GB).
+2026-01-12 01:42:34,373 - __main__ - INFO - To use with this pipeline, download datasets from:
+2026-01-12 01:42:34,373 - __main__ - INFO - 
+2026-01-12 01:42:34,373 - __main__ - INFO -   GitHub:  https://github.com/Open-Reaction-Database/ord-data
+2026-01-12 01:42:34,373 - __main__ - INFO -   Zenodo:  https://zenodo.org/record/5902846
+2026-01-12 01:42:34,373 - __main__ - INFO - 
+2026-01-12 01:42:34,373 - __main__ - INFO - Steps to add ORD data:
+2026-01-12 01:42:34,373 - __main__ - INFO -   1. Download .pb.gz files from the above sources
+2026-01-12 01:42:34,373 - __main__ - INFO -   2. Place them in: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:42:34,373 - __main__ - INFO -   3. Run this script again
+2026-01-12 01:42:34,373 - __main__ - INFO - 
+2026-01-12 01:42:34,373 - __main__ - INFO - For testing with a smaller subset, download individual
+2026-01-12 01:42:34,373 - __main__ - INFO - reaction files and place them in the ord/ directory.
+2026-01-12 01:42:34,373 - __main__ - INFO - ==================
+2026-01-12 01:42:34,373 - __main__ - WARNING - Continuing with sample data only (6 reactions)
+2026-01-12 01:42:34,373 - __main__ - WARNING - To scale up, add ORD dataset files to the ord/ directory
+2026-01-12 01:42:34,373 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:42:34,373 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:42:34,373 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,373 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:42:34,373 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,373 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:42:34,374 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:42:34,374 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:42:34,375 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:42:34,375 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:42:34,375 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:42:34,376 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,376 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:42:34,376 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,376 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:42:34,385 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:42:34,386 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,386 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:42:34,386 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,386 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:42:34,386 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:42:34,386 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,387 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:42:34,387 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,387 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:42:34,388 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,388 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:42:34,388 - __main__ - INFO - ============================================================
+2026-01-12 01:42:34,388 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:42:36,440 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:42:36,442 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:42:36,444 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:42:36,445 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:42:36,445 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:42:36,454 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:42:36,481 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:42:36,496 - __main__ - INFO - ============================================================
+2026-01-12 01:42:36,496 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:42:36,496 - __main__ - INFO - ============================================================
+2026-01-12 01:45:26,905 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:45:26,905 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:45:26,905 - __main__ - INFO - ============================================================
+2026-01-12 01:45:26,905 - __main__ - INFO - Downloading ORD sample datasets...
+2026-01-12 01:45:26,905 - __main__ - INFO - ============================================================
+2026-01-12 01:45:26,905 - __main__ - INFO - 
+2026-01-12 01:45:26,905 - __main__ - INFO - ORD datasets are large. Downloading subset for testing...
+2026-01-12 01:45:26,905 - __main__ - INFO - Each file is ~50-100 MB. Total: ~150-300 MB
+2026-01-12 01:45:26,905 - __main__ - INFO - 
+2026-01-12 01:45:26,905 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-00.pb.gz...
+2026-01-12 01:45:26,905 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/00/ord-data-00-000000.pb.gz
+2026-01-12 01:45:27,211 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:27,211 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:45:28,266 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:28,266 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:45:30,317 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:30,318 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:45:30,318 - __main__ - INFO - [SUCCESS] ord-data-example-00.pb.gz
+2026-01-12 01:45:30,318 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-01.pb.gz...
+2026-01-12 01:45:30,318 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/01/ord-data-01-000000.pb.gz
+2026-01-12 01:45:30,643 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:30,643 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:45:31,689 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:31,689 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:45:33,738 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:33,738 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:45:33,738 - __main__ - INFO - [SUCCESS] ord-data-example-01.pb.gz
+2026-01-12 01:45:33,738 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-02.pb.gz...
+2026-01-12 01:45:33,738 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/02/ord-data-02-000000.pb.gz
+2026-01-12 01:45:34,019 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:34,019 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:45:35,805 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:35,805 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:45:37,859 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:37,859 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:45:37,859 - __main__ - INFO - [SUCCESS] ord-data-example-02.pb.gz
+2026-01-12 01:45:37,859 - __main__ - INFO - 
+2026-01-12 01:45:37,859 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,859 - __main__ - INFO - Successfully downloaded 3 ORD dataset files
+2026-01-12 01:45:37,859 - __main__ - INFO - Pipeline will use these datasets on next run
+2026-01-12 01:45:37,859 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,859 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:45:37,859 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:45:37,859 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,859 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:45:37,859 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,859 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:45:37,860 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:45:37,860 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:45:37,861 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:45:37,861 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:45:37,861 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:45:37,863 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,863 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:45:37,863 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,863 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:45:37,872 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:45:37,873 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,873 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:45:37,873 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,873 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:45:37,873 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:45:37,873 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,874 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:45:37,874 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,874 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:45:37,875 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,875 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:45:37,875 - __main__ - INFO - ============================================================
+2026-01-12 01:45:37,875 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:45:39,944 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:45:39,945 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:45:39,947 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:45:39,949 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:45:39,949 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:45:39,957 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:45:39,966 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:45:39,972 - __main__ - INFO - ============================================================
+2026-01-12 01:45:39,972 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:45:39,972 - __main__ - INFO - ============================================================
+2026-01-12 01:45:59,036 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:45:59,036 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:45:59,036 - __main__ - INFO - ============================================================
+2026-01-12 01:45:59,036 - __main__ - INFO - Downloading ORD sample datasets...
+2026-01-12 01:45:59,036 - __main__ - INFO - ============================================================
+2026-01-12 01:45:59,036 - __main__ - INFO - 
+2026-01-12 01:45:59,036 - __main__ - INFO - ORD datasets are large. Downloading subset for testing...
+2026-01-12 01:45:59,036 - __main__ - INFO - Each file is ~50-100 MB. Total: ~150-300 MB
+2026-01-12 01:45:59,036 - __main__ - INFO - 
+2026-01-12 01:45:59,037 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-00.pb.gz...
+2026-01-12 01:45:59,037 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/00/ord-data-00-000000.pb.gz
+2026-01-12 01:45:59,106 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:45:59,106 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:46:00,153 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:00,153 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:46:09,190 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:09,190 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:46:09,190 - __main__ - INFO - [SUCCESS] ord-data-example-00.pb.gz
+2026-01-12 01:46:09,190 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-01.pb.gz...
+2026-01-12 01:46:09,190 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/01/ord-data-01-000000.pb.gz
+2026-01-12 01:46:09,269 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:09,269 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:46:10,317 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:10,317 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:46:12,365 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:12,365 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:46:12,365 - __main__ - INFO - [SUCCESS] ord-data-example-01.pb.gz
+2026-01-12 01:46:12,365 - __main__ - INFO - [DOWNLOAD] Fetching ord-data-example-02.pb.gz...
+2026-01-12 01:46:12,365 - __main__ - INFO -            URL: https://raw.githubusercontent.com/Open-Reaction-Database/ord-data/main/data/02/ord-data-02-000000.pb.gz
+2026-01-12 01:46:12,415 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:12,415 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:46:13,459 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:13,459 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:46:15,506 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:46:15,507 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:46:15,507 - __main__ - INFO - [SUCCESS] ord-data-example-02.pb.gz
+2026-01-12 01:46:15,507 - __main__ - INFO - 
+2026-01-12 01:46:15,507 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,507 - __main__ - INFO - Successfully downloaded 3 ORD dataset files
+2026-01-12 01:46:15,507 - __main__ - INFO - Pipeline will use these datasets on next run
+2026-01-12 01:46:15,507 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,507 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:46:15,507 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:46:15,507 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,507 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:46:15,507 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,507 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:46:15,507 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:46:15,509 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:46:15,509 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:46:15,509 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:46:15,509 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:46:15,511 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,511 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:46:15,511 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,511 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:46:15,520 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:46:15,521 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,521 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:46:15,521 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,521 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:46:15,521 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:46:15,522 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,522 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:46:15,522 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,522 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:46:15,523 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,523 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:46:15,523 - __main__ - INFO - ============================================================
+2026-01-12 01:46:15,523 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:46:17,598 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:46:17,600 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:46:17,602 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:46:17,603 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:46:17,603 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:46:17,611 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:46:17,620 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:46:17,625 - __main__ - INFO - ============================================================
+2026-01-12 01:46:17,625 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:46:17,625 - __main__ - INFO - ============================================================
+2026-01-12 01:46:33,378 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:46:33,378 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:46:33,378 - __main__ - INFO - ======================================================================
+2026-01-12 01:46:33,378 - __main__ - INFO - Auto-downloading ORD sample datasets from Zenodo
+2026-01-12 01:46:33,378 - __main__ - INFO - ======================================================================
+2026-01-12 01:46:33,378 - __main__ - INFO - 
+2026-01-12 01:46:33,378 - __main__ - INFO - Downloading Open Reaction Database sample files...
+2026-01-12 01:46:33,378 - __main__ - INFO - Each file is ~50-100 MB
+2026-01-12 01:46:33,378 - __main__ - INFO - 
+2026-01-12 01:46:33,378 - __main__ - INFO - [DOWNLOAD] ord-data-sample-00.pb.gz
+2026-01-12 01:46:52,068 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:46:52,068 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:46:54,314 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:46:54,315 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:47:15,382 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:47:15,383 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:47:15,383 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:15,383 - __main__ - INFO - Auto-downloading ORD sample datasets from Zenodo
+2026-01-12 01:47:15,383 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:15,383 - __main__ - INFO - 
+2026-01-12 01:47:15,384 - __main__ - INFO - Downloading Open Reaction Database sample files...
+2026-01-12 01:47:15,384 - __main__ - INFO - Each file is ~50-100 MB
+2026-01-12 01:47:15,384 - __main__ - INFO - 
+2026-01-12 01:47:15,384 - __main__ - INFO - [DOWNLOAD] ord-data-sample-00.pb.gz
+2026-01-12 01:47:16,851 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:16,851 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:47:27,108 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:27,108 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:47:27,108 - __main__ - WARNING - [FAILED] ord-data-sample-00.pb.gz (download returned False)
+2026-01-12 01:47:27,109 - __main__ - INFO - [DOWNLOAD] ord-data-sample-01.pb.gz
+2026-01-12 01:47:28,499 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:28,499 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:47:30,871 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:30,871 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:47:35,537 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:35,537 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:47:35,537 - __main__ - WARNING - [FAILED] ord-data-sample-01.pb.gz (download returned False)
+2026-01-12 01:47:35,537 - __main__ - INFO - 
+2026-01-12 01:47:35,537 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:35,537 - __main__ - WARNING - Could not download ORD datasets automatically
+2026-01-12 01:47:35,537 - __main__ - INFO - 
+2026-01-12 01:47:35,537 - __main__ - INFO - You can still:
+2026-01-12 01:47:35,537 - __main__ - INFO -   1. Download manually from Zenodo:
+2026-01-12 01:47:35,538 - __main__ - INFO -      https://zenodo.org/record/5902846
+2026-01-12 01:47:35,538 - __main__ - INFO -   2. Or from GitHub (slower, larger):
+2026-01-12 01:47:35,538 - __main__ - INFO -      https://github.com/Open-Reaction-Database/ord-data
+2026-01-12 01:47:35,538 - __main__ - INFO -   3. Extract .pb.gz files to:
+2026-01-12 01:47:35,538 - __main__ - INFO -      H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:47:35,538 - __main__ - INFO -   4. Re-run this script
+2026-01-12 01:47:35,538 - __main__ - INFO - 
+2026-01-12 01:47:35,538 - __main__ - INFO - For now, continuing with sample data (6 reactions)
+2026-01-12 01:47:35,538 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:35,538 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:47:35,538 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:47:35,538 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,538 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:47:35,538 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,538 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:47:35,538 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:47:35,539 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:47:35,539 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:47:35,539 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:47:35,540 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:47:35,541 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,541 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:47:35,541 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,541 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:47:35,550 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:47:35,551 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,551 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:47:35,551 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,551 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:47:35,552 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:47:35,552 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,552 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:47:35,552 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,552 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:47:35,553 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,554 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:47:35,554 - __main__ - INFO - ============================================================
+2026-01-12 01:47:35,554 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:47:37,613 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:47:37,615 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:47:37,616 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:47:37,617 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:47:37,617 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:47:37,626 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:47:37,639 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:47:37,643 - __main__ - INFO - ============================================================
+2026-01-12 01:47:37,643 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:47:37,643 - __main__ - INFO - ============================================================
+2026-01-12 01:47:38,444 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:38,445 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:47:46,901 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:46,902 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:47:46,902 - __main__ - WARNING - [FAILED] ord-data-sample-00.pb.gz (download returned False)
+2026-01-12 01:47:46,902 - __main__ - INFO - [DOWNLOAD] ord-data-sample-01.pb.gz
+2026-01-12 01:47:48,080 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:48,080 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:47:50,474 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:50,474 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:47:55,076 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: NOT FOUND
+2026-01-12 01:47:55,077 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:47:55,077 - __main__ - WARNING - [FAILED] ord-data-sample-01.pb.gz (download returned False)
+2026-01-12 01:47:55,077 - __main__ - INFO - 
+2026-01-12 01:47:55,077 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:55,077 - __main__ - WARNING - Could not download ORD datasets automatically
+2026-01-12 01:47:55,077 - __main__ - INFO - 
+2026-01-12 01:47:55,077 - __main__ - INFO - You can still:
+2026-01-12 01:47:55,077 - __main__ - INFO -   1. Download manually from Zenodo:
+2026-01-12 01:47:55,078 - __main__ - INFO -      https://zenodo.org/record/5902846
+2026-01-12 01:47:55,078 - __main__ - INFO -   2. Or from GitHub (slower, larger):
+2026-01-12 01:47:55,078 - __main__ - INFO -      https://github.com/Open-Reaction-Database/ord-data
+2026-01-12 01:47:55,078 - __main__ - INFO -   3. Extract .pb.gz files to:
+2026-01-12 01:47:55,078 - __main__ - INFO -      H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:47:55,078 - __main__ - INFO -   4. Re-run this script
+2026-01-12 01:47:55,078 - __main__ - INFO - 
+2026-01-12 01:47:55,079 - __main__ - INFO - For now, continuing with sample data (6 reactions)
+2026-01-12 01:47:55,079 - __main__ - INFO - ======================================================================
+2026-01-12 01:47:55,079 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:47:55,079 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:47:55,079 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,079 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:47:55,079 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,079 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:47:55,079 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:47:55,080 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:47:55,081 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:47:55,081 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:47:55,081 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:47:55,082 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,082 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:47:55,082 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,082 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:47:55,093 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:47:55,094 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,094 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:47:55,094 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,095 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:47:55,095 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:47:55,095 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,096 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:47:55,096 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,096 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:47:55,096 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,096 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:47:55,096 - __main__ - INFO - ============================================================
+2026-01-12 01:47:55,098 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:47:57,154 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:47:57,157 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:47:57,158 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:47:57,159 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:47:57,159 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:47:57,167 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:47:57,176 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:47:57,181 - __main__ - INFO - ============================================================
+2026-01-12 01:47:57,181 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:47:57,181 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,748 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:48:52,749 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:48:52,749 - __main__ - INFO - 
+2026-01-12 01:48:52,749 - __main__ - INFO - ======================================================================
+2026-01-12 01:48:52,749 - __main__ - INFO - OPEN REACTION DATABASE (ORD) SETUP
+2026-01-12 01:48:52,749 - __main__ - INFO - ======================================================================
+2026-01-12 01:48:52,749 - __main__ - INFO - 
+2026-01-12 01:48:52,749 - __main__ - INFO - The pipeline can use ORD datasets for scaling.
+2026-01-12 01:48:52,749 - __main__ - INFO - ORD datasets are very large (100+ GB total).
+2026-01-12 01:48:52,749 - __main__ - INFO - 
+2026-01-12 01:48:52,749 - __main__ - INFO - QUICK START - Download Sample Datasets:
+2026-01-12 01:48:52,749 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-12 01:48:52,749 - __main__ - INFO - 
+2026-01-12 01:48:52,750 - __main__ - INFO - Option 1: Download from Zenodo (easiest, fastest)
+2026-01-12 01:48:52,750 - __main__ - INFO -   1. Visit: https://zenodo.org/record/5902846
+2026-01-12 01:48:52,750 - __main__ - INFO -   2. Download a few .pb.gz files (each ~50-100 MB)
+2026-01-12 01:48:52,750 - __main__ - INFO -   3. Extract to: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:48:52,750 - __main__ - INFO - 
+2026-01-12 01:48:52,750 - __main__ - INFO - Option 2: Clone from GitHub (complete dataset, very large)
+2026-01-12 01:48:52,750 - __main__ - INFO -   git clone https://github.com/Open-Reaction-Database/ord-data.git
+2026-01-12 01:48:52,750 - __main__ - INFO -   # Then link or copy .pb.gz files to: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:48:52,750 - __main__ - INFO - 
+2026-01-12 01:48:52,750 - __main__ - INFO - Option 3: Use AWS S3 (for programmatic access)
+2026-01-12 01:48:52,751 - __main__ - INFO -   s3://ord-data/data/
+2026-01-12 01:48:52,751 - __main__ - INFO - 
+2026-01-12 01:48:52,751 - __main__ - INFO - ======================================================================
+2026-01-12 01:48:52,751 - __main__ - INFO - 
+2026-01-12 01:48:52,751 - __main__ - INFO - Created helper script: data\raw\ord\download_ord_data.py
+2026-01-12 01:48:52,751 - __main__ - INFO - Run it with: python download_ord_data.py
+2026-01-12 01:48:52,751 - __main__ - WARNING - No ORD datasets found. Continuing with sample data...
+2026-01-12 01:48:52,752 - __main__ - WARNING - Add .pb.gz files to: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:48:52,752 - __main__ - WARNING - Then re-run this script to use them.
+2026-01-12 01:48:52,752 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:48:52,752 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 01:48:52,752 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,752 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 01:48:52,752 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,752 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 01:48:52,752 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 01:48:52,753 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 01:48:52,754 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 01:48:52,754 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 01:48:52,754 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 01:48:52,755 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,756 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 01:48:52,756 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,756 - __main__ - INFO - Standardizing molecules...
+2026-01-12 01:48:52,765 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 01:48:52,767 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,767 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 01:48:52,767 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,767 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 01:48:52,767 - __main__ - INFO - Extracted 2 templates
+2026-01-12 01:48:52,768 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,768 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 01:48:52,768 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,768 - __main__ - INFO - Computing greenness scores...
+2026-01-12 01:48:52,769 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,769 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 01:48:52,769 - __main__ - INFO - ============================================================
+2026-01-12 01:48:52,769 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 01:48:54,820 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 01:48:54,822 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 01:48:54,823 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 01:48:54,825 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 01:48:54,825 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 01:48:54,832 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 01:48:54,841 - __main__ - INFO - Populating 2 templates...
+2026-01-12 01:48:54,846 - __main__ - INFO - ============================================================
+2026-01-12 01:48:54,846 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 01:48:54,846 - __main__ - INFO - ============================================================
+2026-01-12 01:59:40,883 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 01:59:40,883 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 01:59:40,883 - __main__ - INFO - 
+2026-01-12 01:59:40,883 - __main__ - INFO - ======================================================================
+2026-01-12 01:59:40,883 - __main__ - INFO - DOWNLOADING ORD DATASETS FROM GITHUB
+2026-01-12 01:59:40,883 - __main__ - INFO - ======================================================================
+2026-01-12 01:59:40,883 - __main__ - INFO - 
+2026-01-12 01:59:40,883 - __main__ - INFO - Will download datasets from folders: 00, 01, 02
+2026-01-12 01:59:40,883 - __main__ - INFO - Each folder may contain up to 10 dataset files
+2026-01-12 01:59:40,884 - __main__ - INFO - This may take several minutes depending on connection speed...
+2026-01-12 01:59:40,884 - __main__ - INFO - 
+2026-01-12 01:59:40,884 - __main__ - INFO - Processing folder: 00/
+2026-01-12 01:59:40,884 - __main__ - INFO -   Downloading ord-data-00-000000.pb.gz...
+2026-01-12 01:59:41,215 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:41,215 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:59:42,540 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:42,540 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:59:45,320 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:45,320 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:59:45,320 - __main__ - INFO -   Downloading ord-data-00-000001.pb.gz...
+2026-01-12 01:59:45,652 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:45,652 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:59:46,724 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:46,724 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:59:50,376 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:50,376 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:59:50,376 - __main__ - INFO -   Downloading ord-data-00-000002.pb.gz...
+2026-01-12 01:59:50,682 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:50,682 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:59:52,078 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:52,078 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:59:54,413 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:54,414 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:59:54,414 - __main__ - INFO -   Downloading ord-data-00-000003.pb.gz...
+2026-01-12 01:59:54,692 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:54,692 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:59:55,744 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:55,744 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 01:59:57,802 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:57,802 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 01:59:57,802 - __main__ - INFO -   Downloading ord-data-00-000004.pb.gz...
+2026-01-12 01:59:58,096 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:58,096 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 01:59:59,165 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 01:59:59,165 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:01,255 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:01,256 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:01,256 - __main__ - INFO -   Downloading ord-data-00-000005.pb.gz...
+2026-01-12 02:00:01,564 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:01,564 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:02,614 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:02,614 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:05,345 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:05,345 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:05,345 - __main__ - INFO -   Downloading ord-data-00-000006.pb.gz...
+2026-01-12 02:00:05,640 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:05,641 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:06,711 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:06,711 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:09,086 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:09,087 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:09,087 - __main__ - INFO -   Downloading ord-data-00-000007.pb.gz...
+2026-01-12 02:00:09,420 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:09,420 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:25,462 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:25,462 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:27,830 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:27,830 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:27,830 - __main__ - INFO -   Downloading ord-data-00-000008.pb.gz...
+2026-01-12 02:00:28,113 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:28,113 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:29,217 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:29,217 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:31,508 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:31,508 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:31,508 - __main__ - INFO -   Downloading ord-data-00-000009.pb.gz...
+2026-01-12 02:00:31,839 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:31,839 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:32,893 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:32,894 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:34,079 - build_kg - INFO - 
+2026-01-12 02:00:34,079 - build_kg - INFO - ======================================================================
+2026-01-12 02:00:34,079 - build_kg - INFO - DOWNLOADING ORD DATASETS FROM GITHUB
+2026-01-12 02:00:34,079 - build_kg - INFO - ======================================================================
+2026-01-12 02:00:34,079 - build_kg - INFO - 
+2026-01-12 02:00:34,079 - build_kg - INFO - Will download datasets from folders: 00, 01, 02
+2026-01-12 02:00:34,080 - build_kg - INFO - Each folder may contain up to 10 dataset files
+2026-01-12 02:00:34,080 - build_kg - INFO - This may take several minutes depending on connection speed...
+2026-01-12 02:00:34,080 - build_kg - INFO - 
+2026-01-12 02:00:34,080 - build_kg - INFO - Processing folder: 00/
+2026-01-12 02:00:34,080 - build_kg - INFO -   Downloading ord-data-00-000000.pb.gz...
+2026-01-12 02:00:34,414 - build_kg - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:34,414 - build_kg - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:34,940 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:34,940 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:34,940 - __main__ - INFO - Processing folder: 01/
+2026-01-12 02:00:34,940 - __main__ - INFO -   Downloading ord-data-01-000000.pb.gz...
+2026-01-12 02:00:35,206 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:35,206 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:35,468 - build_kg - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:35,469 - build_kg - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:37,522 - build_kg - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:37,522 - build_kg - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:37,523 - build_kg - INFO -   Downloading ord-data-00-000001.pb.gz...
+2026-01-12 02:00:37,830 - build_kg - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:37,830 - build_kg - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:38,883 - build_kg - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:38,883 - build_kg - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:39,627 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:39,634 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:41,264 - build_kg - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:41,264 - build_kg - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:41,264 - build_kg - INFO -   Downloading ord-data-00-000002.pb.gz...
+2026-01-12 02:00:41,312 - build_kg - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:41,312 - build_kg - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:41,687 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:41,688 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:41,688 - __main__ - INFO -   Downloading ord-data-01-000001.pb.gz...
+2026-01-12 02:00:41,976 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:41,976 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:44,662 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:44,662 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:46,727 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:46,728 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:46,728 - __main__ - INFO -   Downloading ord-data-01-000002.pb.gz...
+2026-01-12 02:00:47,018 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:47,018 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:48,086 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:48,086 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:51,759 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:51,759 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:51,759 - __main__ - INFO -   Downloading ord-data-01-000003.pb.gz...
+2026-01-12 02:00:52,035 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:52,035 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:53,090 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:53,090 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:55,166 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:55,166 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:55,167 - __main__ - INFO -   Downloading ord-data-01-000004.pb.gz...
+2026-01-12 02:00:55,449 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:55,449 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:56,508 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:56,508 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:00:58,579 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:58,579 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:00:58,579 - __main__ - INFO -   Downloading ord-data-01-000005.pb.gz...
+2026-01-12 02:00:58,873 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:58,874 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:00:59,931 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:00:59,931 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:01,982 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:01,982 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:01,982 - __main__ - INFO -   Downloading ord-data-01-000006.pb.gz...
+2026-01-12 02:01:02,974 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:02,974 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:04,037 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:04,037 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:06,082 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:06,083 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:06,083 - __main__ - INFO -   Downloading ord-data-01-000007.pb.gz...
+2026-01-12 02:01:06,370 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:06,370 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:35,274 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:35,274 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:37,329 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:37,329 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:37,329 - __main__ - INFO -   Downloading ord-data-01-000008.pb.gz...
+2026-01-12 02:01:37,634 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:37,634 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:40,371 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:40,371 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:42,431 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:42,431 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:42,431 - __main__ - INFO -   Downloading ord-data-01-000009.pb.gz...
+2026-01-12 02:01:42,712 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:42,712 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:43,797 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:43,797 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:45,858 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:45,858 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:45,859 - __main__ - INFO - Processing folder: 02/
+2026-01-12 02:01:45,859 - __main__ - INFO -   Downloading ord-data-02-000000.pb.gz...
+2026-01-12 02:01:46,430 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:46,430 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:47,494 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:47,494 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:49,554 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:49,555 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:49,555 - __main__ - INFO -   Downloading ord-data-02-000001.pb.gz...
+2026-01-12 02:01:49,850 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:49,850 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:50,906 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:50,906 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:52,960 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:52,960 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:52,960 - __main__ - INFO -   Downloading ord-data-02-000002.pb.gz...
+2026-01-12 02:01:54,328 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:54,329 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:55,392 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:55,392 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:01:57,469 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:57,469 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:01:57,469 - __main__ - INFO -   Downloading ord-data-02-000003.pb.gz...
+2026-01-12 02:01:57,751 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:57,751 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:01:58,825 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:01:58,825 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:00,878 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:00,878 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:00,878 - __main__ - INFO -   Downloading ord-data-02-000004.pb.gz...
+2026-01-12 02:02:02,739 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:02,739 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:03,800 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:03,800 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:05,892 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:05,892 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:05,892 - __main__ - INFO -   Downloading ord-data-02-000005.pb.gz...
+2026-01-12 02:02:06,166 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:06,167 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:07,240 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:07,240 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:09,297 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:09,297 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:09,297 - __main__ - INFO -   Downloading ord-data-02-000006.pb.gz...
+2026-01-12 02:02:10,045 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:10,045 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:11,107 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:11,107 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:13,163 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:13,163 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:13,163 - __main__ - INFO -   Downloading ord-data-02-000007.pb.gz...
+2026-01-12 02:02:13,458 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:13,458 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:14,766 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:14,767 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:16,832 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:16,832 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:16,832 - __main__ - INFO -   Downloading ord-data-02-000008.pb.gz...
+2026-01-12 02:02:17,122 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:17,122 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:18,193 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:18,193 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:20,288 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:20,288 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:20,288 - __main__ - INFO -   Downloading ord-data-02-000009.pb.gz...
+2026-01-12 02:02:20,566 - __main__ - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:20,566 - __main__ - INFO -    Retrying in 1 seconds...
+2026-01-12 02:02:21,623 - __main__ - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:21,623 - __main__ - INFO -    Retrying in 2 seconds...
+2026-01-12 02:02:23,681 - __main__ - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:02:23,681 - __main__ - ERROR - Failed to download after 3 attempts
+2026-01-12 02:02:23,681 - __main__ - INFO - 
+2026-01-12 02:02:23,681 - __main__ - INFO - ======================================================================
+2026-01-12 02:02:23,681 - __main__ - INFO - DOWNLOAD SUMMARY
+2026-01-12 02:02:23,681 - __main__ - INFO - ======================================================================
+2026-01-12 02:02:23,681 - __main__ - INFO -   Files downloaded: 0
+2026-01-12 02:02:23,681 - __main__ - INFO -   Total size: 0.0 MB
+2026-01-12 02:02:23,682 - __main__ - INFO -   Location: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:02:23,682 - __main__ - INFO - ======================================================================
+2026-01-12 02:02:23,682 - __main__ - INFO - 
+2026-01-12 02:02:23,682 - __main__ - WARNING - No files were downloaded!
+2026-01-12 02:02:23,682 - __main__ - INFO - GitHub URLs may have changed. Manual download options:
+2026-01-12 02:02:23,682 - __main__ - INFO -   - Zenodo: https://zenodo.org/record/5902846
+2026-01-12 02:02:23,682 - __main__ - INFO -   - GitHub: https://github.com/open-reaction-database/ord-data
+2026-01-12 02:02:23,682 - __main__ - WARNING - Continuing with sample data only...
+2026-01-12 02:02:23,682 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:02:23,682 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:02:23,682 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,682 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:02:23,682 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,682 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:02:23,682 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 02:02:23,683 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:02:23,684 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:02:23,684 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:02:23,684 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:02:23,685 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,686 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:02:23,686 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,686 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:02:23,696 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:02:23,697 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,697 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:02:23,697 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,697 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:02:23,698 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:02:23,698 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,698 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:02:23,698 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,698 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:02:23,699 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,699 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:02:23,699 - __main__ - INFO - ============================================================
+2026-01-12 02:02:23,700 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:02:25,751 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:02:25,753 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:02:25,755 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:02:25,756 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:02:25,756 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:02:25,764 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:02:25,773 - __main__ - INFO - Populating 2 templates...
+2026-01-12 02:02:25,779 - __main__ - INFO - ============================================================
+2026-01-12 02:02:25,779 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:02:25,779 - __main__ - INFO - ============================================================
+2026-01-12 02:04:27,006 - build_kg - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:27,007 - build_kg - INFO -    Retrying in 2 seconds...
+2026-01-12 02:04:29,126 - build_kg - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:29,126 - build_kg - ERROR - Failed to download after 3 attempts
+2026-01-12 02:04:29,127 - build_kg - INFO -   Downloading ord-data-00-000003.pb.gz...
+2026-01-12 02:04:30,104 - build_kg - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:30,105 - build_kg - INFO -    Retrying in 1 seconds...
+2026-01-12 02:04:31,155 - build_kg - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:31,156 - build_kg - INFO -    Retrying in 2 seconds...
+2026-01-12 02:04:33,254 - build_kg - WARNING -    Download attempt 3 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:33,254 - build_kg - ERROR - Failed to download after 3 attempts
+2026-01-12 02:04:33,255 - build_kg - INFO -   Downloading ord-data-00-000004.pb.gz...
+2026-01-12 02:04:33,537 - build_kg - WARNING -    Download attempt 1 failed: HTTP Error 404: Not Found
+2026-01-12 02:04:33,537 - build_kg - INFO -    Retrying in 1 seconds...
+2026-01-12 02:05:31,164 - build_kg - WARNING -    Download attempt 2 failed: HTTP Error 404: Not Found
+2026-01-12 02:05:31,165 - build_kg - INFO -    Retrying in 2 seconds...
+2026-01-12 02:09:02,860 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:09:02,860 - __main__ - INFO - No ORD dataset files found. Downloading sample datasets...
+2026-01-12 02:09:02,860 - __main__ - INFO - 
+2026-01-12 02:09:02,860 - __main__ - INFO - ======================================================================
+2026-01-12 02:09:02,861 - __main__ - INFO - ORD DATASET SETUP
+2026-01-12 02:09:02,861 - __main__ - INFO - ======================================================================
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - ORD files use hash-based names and must be downloaded manually.
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - RECOMMENDED APPROACH:
+2026-01-12 02:09:02,861 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 1. Visit: https://github.com/open-reaction-database/ord-data/tree/main/data
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 2. Navigate to any folder (00, 01, 02, etc.)
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 3. Download .pb.gz files by clicking on them:
+2026-01-12 02:09:02,861 - __main__ - INFO -    - Example: ord_dataset-00005539a1e04c809a9a78647bea649c.pb.gz
+2026-01-12 02:09:02,861 - __main__ - INFO -    - Click 'Download raw file' button
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 4. Save downloaded files to:
+2026-01-12 02:09:02,861 - __main__ - INFO -    H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 5. Re-run this script:
+2026-01-12 02:09:02,861 - __main__ - INFO -    python build_kg.py
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - TIP: Start with 2-3 files for testing (~100-300MB total)
+2026-01-12 02:09:02,861 - __main__ - INFO -      Each file contains ~1000-5000 reactions
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - ALTERNATIVE - Use Git LFS:
+2026-01-12 02:09:02,861 - __main__ - INFO - ----------------------------------------------------------------------
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 1. Install Git LFS: https://git-lfs.github.com/
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 2. Clone the repository:
+2026-01-12 02:09:02,861 - __main__ - INFO -    git lfs install
+2026-01-12 02:09:02,861 - __main__ - INFO -    git clone https://github.com/open-reaction-database/ord-data.git
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,861 - __main__ - INFO - 3. Copy .pb.gz files from ord-data/data/*/ to:
+2026-01-12 02:09:02,861 - __main__ - INFO -    H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:09:02,861 - __main__ - INFO - 
+2026-01-12 02:09:02,862 - __main__ - INFO - ======================================================================
+2026-01-12 02:09:02,862 - __main__ - INFO - 
+2026-01-12 02:09:02,862 - __main__ - WARNING - Continuing with sample data only (2 reactions)
+2026-01-12 02:09:02,862 - __main__ - WARNING - Add .pb.gz files to scale up the knowledge graph
+2026-01-12 02:09:02,862 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:09:02,862 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:09:02,862 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,862 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:09:02,862 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,862 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:09:02,862 - __main__ - WARNING - No .pb or .pb.gz files found in data/raw/ord
+2026-01-12 02:09:02,862 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:09:02,863 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:09:02,863 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:09:02,864 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:09:02,865 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,865 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:09:02,865 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,865 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:09:02,876 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:09:02,877 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,877 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:09:02,877 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,877 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:09:02,878 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:09:02,878 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,878 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:09:02,878 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,878 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:09:02,879 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,879 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:09:02,879 - __main__ - INFO - ============================================================
+2026-01-12 02:09:02,879 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:09:04,955 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:09:04,956 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:09:04,958 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:09:04,959 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:09:04,959 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:09:04,967 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:09:04,975 - __main__ - INFO - Populating 2 templates...
+2026-01-12 02:09:04,980 - __main__ - INFO - ============================================================
+2026-01-12 02:09:04,980 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:09:04,980 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,039 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:20:56,040 - __main__ - INFO - Found 1 existing ORD dataset files
+2026-01-12 02:20:56,040 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:20:56,040 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:20:56,040 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,040 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:20:56,040 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,040 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:20:56,040 - __main__ - INFO - Found 1 ORD dataset files
+2026-01-12 02:20:56,041 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-00005539a1e04c809a9a78647bea649c.pb.gz: Not a gzipped file (b've')
+2026-01-12 02:20:56,041 - __main__ - INFO - Successfully extracted 0 reactions from ORD
+2026-01-12 02:20:56,041 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:20:56,042 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:20:56,042 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:20:56,042 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:20:56,043 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,044 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:20:56,044 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,044 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:20:56,053 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:20:56,054 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,055 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:20:56,055 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,055 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:20:56,055 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:20:56,056 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,056 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:20:56,056 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,056 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:20:56,057 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,057 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:20:56,057 - __main__ - INFO - ============================================================
+2026-01-12 02:20:56,057 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:20:58,081 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:20:58,081 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:20:58,081 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:20:58,081 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:20:58,081 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:20:58,100 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:20:58,103 - __main__ - INFO - Populating 2 templates...
+2026-01-12 02:20:58,113 - __main__ - INFO - ============================================================
+2026-01-12 02:20:58,113 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:20:58,113 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,389 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:22:25,389 - __main__ - INFO - Found 1 existing ORD dataset files
+2026-01-12 02:22:25,389 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:22:25,389 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:22:25,389 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,389 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:22:25,389 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,389 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:22:25,389 - __main__ - INFO - Found 1 ORD dataset files
+2026-01-12 02:22:25,390 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-00005539a1e04c809a9a78647bea649c.pb.gz: Error parsing message
+2026-01-12 02:22:25,390 - __main__ - INFO - Successfully extracted 0 reactions from ORD
+2026-01-12 02:22:25,390 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:22:25,391 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:22:25,391 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:22:25,391 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:22:25,392 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,393 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:22:25,393 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,393 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:22:25,402 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:22:25,403 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,403 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:22:25,403 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,403 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:22:25,403 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:22:25,404 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,404 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:22:25,404 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,404 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:22:25,405 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,405 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:22:25,405 - __main__ - INFO - ============================================================
+2026-01-12 02:22:25,405 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:22:27,474 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:22:27,475 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:22:27,477 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:22:27,478 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:22:27,478 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:22:27,485 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:26:07,207 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:26:07,207 - __main__ - INFO - Found 16 existing ORD dataset files
+2026-01-12 02:26:07,207 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:26:07,207 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:26:07,207 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,207 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:26:07,207 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,207 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:26:07,207 - __main__ - INFO - Found 16 ORD dataset files
+2026-01-12 02:26:07,208 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-00005539a1e04c809a9a78647bea649c.pb.gz: Error parsing message
+2026-01-12 02:26:07,208 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-018fd0e1351f4fd09b20fcddd97b4c7a.pb.gz: Error parsing message
+2026-01-12 02:26:07,208 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-01dbb772c5e249108f0b191ed17a2c0c.pb.gz: Error parsing message
+2026-01-12 02:26:07,208 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-02ee2261663048188cf6d85d2cc96e3f.pb.gz: Error parsing message
+2026-01-12 02:26:07,209 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-0316886541d9435489859c2ad7edc863.pb.gz: Error parsing message
+2026-01-12 02:26:07,209 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-0387783899c642a8b7eb4ba379bcdf5d.pb.gz: Error parsing message
+2026-01-12 02:26:07,209 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-03ba810b7f464a06b5d8787af2e8b64e.pb.gz: Error parsing message
+2026-01-12 02:26:07,210 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-04982f13ed08448d93df6794846500f3.pb.gz: Error parsing message
+2026-01-12 02:26:07,210 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-04d607efe1d9485eb99fafa06880f62e.pb.gz: Error parsing message
+2026-01-12 02:26:07,210 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-053897d9b1744303b2fdfe3e796ca27b.pb.gz: Error parsing message
+2026-01-12 02:26:07,210 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-06d4002fc4d34860a0688cba690e12dc.pb.gz: Error parsing message
+2026-01-12 02:26:07,211 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-074f86301ec5441ab3b52d902ac06949.pb.gz: Error parsing message
+2026-01-12 02:26:07,211 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-07db50a3ce6941919df30a9e2898988f.pb.gz: Error parsing message
+2026-01-12 02:26:07,211 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-081613ef79bd4110aacc146b4465f086.pb.gz: Error parsing message
+2026-01-12 02:26:07,211 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-08852243bba44cb28769a5833f1515fe.pb.gz: Error parsing message
+2026-01-12 02:26:07,212 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-09e9a37ee5794dc28c0ad7bf7a442c18.pb.gz: Error parsing message
+2026-01-12 02:26:07,212 - __main__ - INFO - Successfully extracted 0 reactions from ORD
+2026-01-12 02:26:07,212 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:26:07,213 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:26:07,213 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:26:07,213 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:26:07,214 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,214 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:26:07,214 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,215 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:26:07,225 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:26:07,226 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,226 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:26:07,226 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,226 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:26:07,226 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:26:07,227 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,227 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:26:07,227 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,227 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:26:07,229 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,229 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:26:07,229 - __main__ - INFO - ============================================================
+2026-01-12 02:26:07,229 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:26:09,283 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:26:09,283 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:26:09,283 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:26:09,283 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:26:09,283 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:26:09,283 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:26:09,304 - __main__ - INFO - Populating 2 templates...
+2026-01-12 02:26:09,311 - __main__ - INFO - ============================================================
+2026-01-12 02:26:09,311 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:26:09,311 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,160 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:32:59,160 - __main__ - INFO - Found 3 existing ORD dataset files
+2026-01-12 02:32:59,160 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:32:59,160 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:32:59,161 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,161 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:32:59,161 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,161 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:32:59,161 - __main__ - INFO - Found 3 ORD dataset files
+2026-01-12 02:32:59,172 - __main__ - INFO - Loaded dataset with 750 reactions
+2026-01-12 02:32:59,186 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-018fd0e1351f4fd09b20fcddd97b4c7a.pb.gz: Error parsing message
+2026-01-12 02:32:59,192 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-01dbb772c5e249108f0b191ed17a2c0c.pb.gz: Error parsing message
+2026-01-12 02:32:59,192 - __main__ - INFO - Successfully extracted 0 reactions from ORD
+2026-01-12 02:32:59,193 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:32:59,193 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:32:59,193 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:32:59,194 - __main__ - INFO - Combined 2 total reactions
+2026-01-12 02:32:59,195 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,195 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:32:59,195 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,195 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:32:59,205 - __main__ - INFO - Processed 6 unique molecules
+2026-01-12 02:32:59,205 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,206 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:32:59,206 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,206 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:32:59,206 - __main__ - INFO - Extracted 2 templates
+2026-01-12 02:32:59,207 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,207 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:32:59,207 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,207 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:32:59,208 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,208 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:32:59,208 - __main__ - INFO - ============================================================
+2026-01-12 02:32:59,208 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:33:01,264 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:33:01,264 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:33:01,264 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:33:01,264 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:33:01,264 - __main__ - INFO - Populating 6 molecules...
+2026-01-12 02:33:01,264 - __main__ - INFO - Populating 2 reactions...
+2026-01-12 02:33:01,285 - __main__ - INFO - Populating 2 templates...
+2026-01-12 02:33:01,290 - __main__ - INFO - ============================================================
+2026-01-12 02:33:01,290 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:33:01,290 - __main__ - INFO - ============================================================
+2026-01-12 02:35:38,234 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:35:38,235 - __main__ - INFO - Found 3 existing ORD dataset files
+2026-01-12 02:35:38,235 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:35:38,235 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:35:38,235 - __main__ - INFO - ============================================================
+2026-01-12 02:35:38,235 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:35:38,235 - __main__ - INFO - ============================================================
+2026-01-12 02:35:38,235 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:35:38,235 - __main__ - INFO - Found 3 ORD dataset files
+2026-01-12 02:35:38,239 - __main__ - INFO - Loaded dataset with 750 reactions
+2026-01-12 02:35:38,472 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-018fd0e1351f4fd09b20fcddd97b4c7a.pb.gz: Error parsing message
+2026-01-12 02:35:38,472 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-01dbb772c5e249108f0b191ed17a2c0c.pb.gz: Error parsing message
+2026-01-12 02:35:38,472 - __main__ - INFO - Successfully extracted 750 reactions from ORD
+2026-01-12 02:35:38,474 - __main__ - INFO - Loaded 750 reactions from ORD
+2026-01-12 02:35:38,474 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:35:38,474 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:35:38,474 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:35:38,489 - __main__ - INFO - Combined 752 total reactions
+2026-01-12 02:35:38,496 - __main__ - INFO - ============================================================
+2026-01-12 02:35:38,497 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:35:38,497 - __main__ - INFO - ============================================================
+2026-01-12 02:35:38,497 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:36:33,261 - __main__ - INFO - ORD data directory: H:\workspace\chemrextract\data\raw\ord
+2026-01-12 02:36:33,261 - __main__ - INFO - Found 3 existing ORD dataset files
+2026-01-12 02:36:33,261 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:36:33,262 - __main__ - INFO - DataExtractor initialized. ORD available: True
+2026-01-12 02:36:33,262 - __main__ - INFO - ============================================================
+2026-01-12 02:36:33,262 - __main__ - INFO - PHASE 1: Data Extraction
+2026-01-12 02:36:33,262 - __main__ - INFO - ============================================================
+2026-01-12 02:36:33,262 - __main__ - INFO - Extracting reactions from ORD (limit=None)...
+2026-01-12 02:36:33,262 - __main__ - INFO - Found 3 ORD dataset files
+2026-01-12 02:36:33,266 - __main__ - INFO - Loaded dataset with 750 reactions
+2026-01-12 02:36:33,494 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-018fd0e1351f4fd09b20fcddd97b4c7a.pb.gz: Error parsing message
+2026-01-12 02:36:33,496 - __main__ - ERROR - Error loading data\raw\ord\ord_dataset-01dbb772c5e249108f0b191ed17a2c0c.pb.gz: Error parsing message
+2026-01-12 02:36:33,496 - __main__ - INFO - Successfully extracted 750 reactions from ORD
+2026-01-12 02:36:33,497 - __main__ - INFO - Loaded 750 reactions from ORD
+2026-01-12 02:36:33,497 - __main__ - INFO - Loading reactions from data/raw/sample_reactions.json...
+2026-01-12 02:36:33,498 - __main__ - INFO - Loading reactions from data/raw/orgsyn_procedures.json...
+2026-01-12 02:36:33,498 - __main__ - WARNING - File not found: data/raw/orgsyn_procedures.json
+2026-01-12 02:36:33,499 - __main__ - INFO - Combined 752 total reactions
+2026-01-12 02:36:33,506 - __main__ - INFO - ============================================================
+2026-01-12 02:36:33,506 - __main__ - INFO - PHASE 2: Molecule Standardization
+2026-01-12 02:36:33,506 - __main__ - INFO - ============================================================
+2026-01-12 02:36:33,506 - __main__ - INFO - Standardizing molecules...
+2026-01-12 02:36:35,130 - __main__ - INFO - Processed 1041 unique molecules
+2026-01-12 02:36:35,136 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,136 - __main__ - INFO - PHASE 3: Template Extraction
+2026-01-12 02:36:35,136 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,136 - __main__ - INFO - Extracting reaction templates...
+2026-01-12 02:36:35,147 - __main__ - INFO - Extracted 3 templates
+2026-01-12 02:36:35,148 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,148 - __main__ - INFO - PHASE 4: Property Scoring
+2026-01-12 02:36:35,148 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,148 - __main__ - INFO - Computing greenness scores...
+2026-01-12 02:36:35,168 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,169 - __main__ - INFO - PHASE 5: Neo4j Population
+2026-01-12 02:36:35,169 - __main__ - INFO - ============================================================
+2026-01-12 02:36:35,169 - __main__ - INFO - Creating Neo4j constraints and indexes...
+2026-01-12 02:36:37,243 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT molecule_smiles IF NOT EXISTS FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` has no effect.} {description: `CONSTRAINT molecule_smiles FOR (e:Molecule) REQUIRE (e.smiles) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT molecule_smiles IF NOT EXISTS\n                FOR (m:Molecule) REQUIRE m.smiles IS UNIQUE\n            '
+2026-01-12 02:36:37,243 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE CONSTRAINT reaction_id IF NOT EXISTS FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` has no effect.} {description: `CONSTRAINT reaction_id FOR (e:Reaction) REQUIRE (e.reaction_id) IS UNIQUE` already exists.} {position: None} for query: '\n                CREATE CONSTRAINT reaction_id IF NOT EXISTS\n                FOR (r:Reaction) REQUIRE r.reaction_id IS UNIQUE\n            '
+2026-01-12 02:36:37,243 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX molecule_inchikey IF NOT EXISTS FOR (e:Molecule) ON (e.inchikey)` has no effect.} {description: `RANGE INDEX molecule_inchikey FOR (e:Molecule) ON (e.inchikey)` already exists.} {position: None} for query: '\n                CREATE INDEX molecule_inchikey IF NOT EXISTS\n                FOR (m:Molecule) ON (m.inchikey)\n            '
+2026-01-12 02:36:37,243 - neo4j.notifications - INFO - Received notification from DBMS server: {severity: INFORMATION} {code: Neo.ClientNotification.Schema.IndexOrConstraintAlreadyExists} {category: SCHEMA} {title: `CREATE RANGE INDEX reaction_class IF NOT EXISTS FOR (e:Reaction) ON (e.reaction_class)` has no effect.} {description: `RANGE INDEX reaction_class FOR (e:Reaction) ON (e.reaction_class)` already exists.} {position: None} for query: '\n                CREATE INDEX reaction_class IF NOT EXISTS\n                FOR (r:Reaction) ON (r.reaction_class)\n            '
+2026-01-12 02:36:37,243 - __main__ - INFO - Populating 1041 molecules...
+2026-01-12 02:36:40,047 - __main__ - INFO - Populating 752 reactions...
+2026-01-12 02:36:55,119 - __main__ - INFO - Populating 3 templates...
+2026-01-12 02:36:55,235 - __main__ - INFO - ============================================================
+2026-01-12 02:36:55,235 - __main__ - INFO - KG CONSTRUCTION COMPLETE!
+2026-01-12 02:36:55,235 - __main__ - INFO - ============================================================
