@@ -1,0 +1,26 @@
+[
+  {
+    "template_id": "template_esterification",
+    "reaction_class": "esterification",
+    "count": 1,
+    "example_reactions": [
+      "sample_001"
+    ]
+  },
+  {
+    "template_id": "template_heck",
+    "reaction_class": "heck",
+    "count": 1,
+    "example_reactions": [
+      "sample_002"
+    ]
+  },
+  {
+    "template_id": "template_imine_formation",
+    "reaction_class": "imine_formation",
+    "count": 1,
+    "example_reactions": [
+      "sample_003"
+    ]
+  }
+]

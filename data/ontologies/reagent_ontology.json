@@ -1,0 +1,33 @@
+{
+  "catalysts": [
+    {"name": "Pd/C", "type": "catalyst", "metal": "Pd", "safety": 2},
+    {"name": "palladium acetate", "type": "catalyst", "metal": "Pd", "safety": 2},
+    {"name": "Pd(PPh3)4", "type": "catalyst", "metal": "Pd", "safety": 2},
+    {"name": "copper(I) iodide", "type": "catalyst", "metal": "Cu", "safety": 3},
+    {"name": "nickel(II) chloride", "type": "catalyst", "metal": "Ni", "safety": 3},
+    {"name": "iron(III) chloride", "type": "catalyst", "metal": "Fe", "safety": 2},
+    {"name": "TEMPO", "type": "catalyst", "metal": null, "safety": 2},
+    {"name": "proline", "type": "catalyst", "metal": null, "safety": 1}
+  ],
+  "bases": [
+    {"name": "sodium hydroxide", "type": "base", "pKa": 14, "safety": 3},
+    {"name": "potassium carbonate", "type": "base", "pKa": 10.3, "safety": 2},
+    {"name": "triethylamine", "type": "base", "pKa": 10.8, "safety": 2},
+    {"name": "DMAP", "type": "base", "pKa": 9.7, "safety": 2},
+    {"name": "DBU", "type": "base", "pKa": 12, "safety": 2},
+    {"name": "sodium hydride", "type": "base", "pKa": 35, "safety": 4}
+  ],
+  "oxidants": [
+    {"name": "m-CPBA", "type": "oxidant", "safety": 3},
+    {"name": "PCC", "type": "oxidant", "safety": 3},
+    {"name": "DMP", "type": "oxidant", "safety": 2},
+    {"name": "hydrogen peroxide", "type": "oxidant", "safety": 2},
+    {"name": "oxone", "type": "oxidant", "safety": 2}
+  ],
+  "reductants": [
+    {"name": "sodium borohydride", "type": "reductant", "safety": 2},
+    {"name": "lithium aluminum hydride", "type": "reductant", "safety": 4},
+    {"name": "DIBAL-H", "type": "reductant", "safety": 3},
+    {"name": "zinc", "type": "reductant", "safety": 2}
+  ]
+}

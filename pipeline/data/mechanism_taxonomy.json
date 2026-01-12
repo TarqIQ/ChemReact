@@ -1,0 +1,103 @@
+{
+  "SN2": {
+    "name": "Nucleophilic Substitution (SN2)",
+    "type": "substitution",
+    "steps": [
+      "Nucleophile approaches carbon from backside",
+      "Formation of transition state with partial bonds",
+      "Leaving group departs with inversion of configuration"
+    ],
+    "requires": ["nucleophile", "good leaving group"],
+    "favored_conditions": ["aprotic solvent", "primary carbon"]
+  },
+  "SN1": {
+    "name": "Nucleophilic Substitution (SN1)",
+    "type": "substitution",
+    "steps": [
+      "Leaving group departs forming carbocation",
+      "Carbocation rearrangement (if favorable)",
+      "Nucleophile attacks carbocation"
+    ],
+    "requires": ["good leaving group", "stable carbocation"],
+    "favored_conditions": ["protic solvent", "tertiary carbon"]
+  },
+  "E2": {
+    "name": "Elimination (E2)",
+    "type": "elimination",
+    "steps": [
+      "Base removes beta-hydrogen",
+      "Simultaneous departure of leaving group",
+      "Formation of pi bond"
+    ],
+    "requires": ["strong base", "antiperiplanar geometry"],
+    "favored_conditions": ["high temperature", "bulky base"]
+  },
+  "addition": {
+    "name": "Electrophilic Addition",
+    "type": "addition",
+    "steps": [
+      "Electrophile approaches pi bond",
+      "Formation of carbocation intermediate",
+      "Nucleophile attacks carbocation"
+    ],
+    "requires": ["electrophile", "pi bond"],
+    "favored_conditions": ["acid catalyst"]
+  },
+  "diels_alder": {
+    "name": "Diels-Alder Cycloaddition",
+    "type": "pericyclic",
+    "steps": [
+      "Concerted [4+2] cycloaddition",
+      "Six-electron aromatic transition state",
+      "Formation of cyclohexene ring"
+    ],
+    "requires": ["conjugated diene", "dienophile"],
+    "favored_conditions": ["thermal activation", "electron-withdrawing groups on dienophile"]
+  },
+  "aldol": {
+    "name": "Aldol Condensation",
+    "type": "carbon-carbon bond formation",
+    "steps": [
+      "Enolate formation from carbonyl",
+      "Nucleophilic attack on second carbonyl",
+      "Dehydration to form α,β-unsaturated carbonyl"
+    ],
+    "requires": ["base", "two carbonyl compounds"],
+    "favored_conditions": ["strong base", "heat for dehydration"]
+  },
+  "grignard": {
+    "name": "Grignard Reaction",
+    "type": "carbon-carbon bond formation",
+    "steps": [
+      "Grignard reagent formation (R-MgX)",
+      "Nucleophilic attack on carbonyl",
+      "Protonation to form alcohol"
+    ],
+    "requires": ["magnesium", "alkyl halide", "anhydrous conditions"],
+    "favored_conditions": ["ether solvent", "exclusion of water"]
+  },
+  "heck": {
+    "name": "Heck Reaction",
+    "type": "cross-coupling",
+    "steps": [
+      "Oxidative addition of Pd(0) to aryl halide",
+      "Coordination and insertion of alkene",
+      "Beta-hydride elimination",
+      "Reductive elimination regenerating Pd(0)"
+    ],
+    "requires": ["Pd catalyst", "base", "aryl halide", "alkene"],
+    "favored_conditions": ["polar aprotic solvent", "heat"]
+  },
+  "suzuki": {
+    "name": "Suzuki Coupling",
+    "type": "cross-coupling",
+    "steps": [
+      "Oxidative addition of Pd(0) to aryl halide",
+      "Transmetalation with boronic acid",
+      "Reductive elimination forming C-C bond",
+      "Regeneration of Pd(0) catalyst"
+    ],
+    "requires": ["Pd catalyst", "base", "boronic acid", "aryl halide"],
+    "favored_conditions": ["aqueous/organic solvent mixture", "mild base"]
+  }
+}
