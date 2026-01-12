@@ -1,0 +1,26 @@
+[
+  {
+    "reaction_id": "sample_001",
+    "solvent": "toluene",
+    "temperature": 110,
+    "catalyst": "H2SO4",
+    "base": null,
+    "time": 4
+  },
+  {
+    "reaction_id": "sample_002",
+    "solvent": "DMF",
+    "temperature": 100,
+    "catalyst": "Pd(PPh3)4",
+    "base": "K2CO3",
+    "time": 12
+  },
+  {
+    "reaction_id": "sample_003",
+    "solvent": "ethanol",
+    "temperature": 25,
+    "catalyst": null,
+    "base": null,
+    "time": 2
+  }
+]

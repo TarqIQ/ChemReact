@@ -1,0 +1,62 @@
+[
+  {
+    "reaction_id": "sample_001",
+    "reaction_smiles": "CCO.CC(=O)O>>CCOC(=O)C",
+    "reactants": [
+      "CCO",
+      "CC(=O)O"
+    ],
+    "products": [
+      "CCOC(=O)C"
+    ],
+    "conditions": {
+      "solvent": "toluene",
+      "temperature": 110,
+      "catalyst": "H2SO4",
+      "time": 4
+    },
+    "yield": 85,
+    "reaction_class": "esterification",
+    "mechanism": "SN2"
+  },
+  {
+    "reaction_id": "sample_002",
+    "reaction_smiles": "c1ccccc1Br.C=C>>c1ccccc1C=C",
+    "reactants": [
+      "c1ccccc1Br",
+      "C=C"
+    ],
+    "products": [
+      "c1ccccc1C=C"
+    ],
+    "conditions": {
+      "solvent": "DMF",
+      "temperature": 100,
+      "catalyst": "Pd(PPh3)4",
+      "base": "K2CO3",
+      "time": 12
+    },
+    "yield": 72,
+    "reaction_class": "heck",
+    "mechanism": "heck"
+  },
+  {
+    "reaction_id": "sample_003",
+    "reaction_smiles": "CC(C)=O.NCC>>CC(C)=NCC",
+    "reactants": [
+      "CC(C)=O",
+      "NCC"
+    ],
+    "products": [
+      "CC(C)=NCC"
+    ],
+    "conditions": {
+      "solvent": "ethanol",
+      "temperature": 25,
+      "time": 2
+    },
+    "yield": 90,
+    "reaction_class": "imine_formation",
+    "mechanism": "addition"
+  }
+]
