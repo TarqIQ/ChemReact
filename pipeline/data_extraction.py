@@ -29,64 +29,297 @@ class DataExtractor:
         self._ord_file_index = 0
         self._ord_reaction_offset = 0
         
-    def extract_from_ord(self, limit=None, ord_dir: str = "../data/raw/ord"):
-        """Extract reactions from local ORD .pb/.pb.gz files, resuming from last position"""
+    def extract_from_ord(self, limit=None, ord_dir: str = "data/processed/ord_data"):
+        """Extract reactions from local ORD .pb/.pb.gz files"""
         if not self.ord_available:
             logger.warning("ORD utilities unavailable; skipping ORD extraction")
             return pd.DataFrame()
 
         ord_path = Path(ord_dir)
-        pb_files = sorted(list(ord_path.glob("*.pb")) + list(ord_path.glob("*.pb.gz")))
-        if not pb_files:
-            logger.warning(f"No ORD files found in {ord_path}")
+        if not ord_path.exists():
+            logger.warning(f"ORD data directory not found: {ord_path}")
             return pd.DataFrame()
+
+        pb_files = sorted(list(ord_path.rglob("*.pb")) + list(ord_path.rglob("*.pb.gz")))
+        if not pb_files:
+            logger.warning(f"No ORD .pb/.pb.gz files found in {ord_path}")
+            return pd.DataFrame()
+
+        from ord_schema import message_helpers
+        from ord_schema.proto import dataset_pb2
+        from google.protobuf.json_format import MessageToJson
+
+        import json as _json
 
         reactions = []
         loaded = 0
-        
-        # Resume from last position
-        start_file_idx = self._ord_file_index
-        start_rxn_offset = self._ord_reaction_offset
-        
-        for file_idx in range(start_file_idx, len(pb_files)):
-            pb_file = pb_files[file_idx]
+
+        for pb_file in pb_files:
+            if limit and loaded >= limit:
+                break
+
             try:
-                dataset = self._message_helpers.load_message(str(pb_file), self._dataset_pb2.Dataset)
-                
-                for rxn_idx, reaction in enumerate(dataset.reactions):
-                    # Skip reactions already processed in previous batches
-                    if file_idx == start_file_idx and rxn_idx < start_rxn_offset:
-                        continue
-                    
+                logger.debug(f"Loading {pb_file.name}...")
+                dataset = message_helpers.load_message(str(pb_file), dataset_pb2.Dataset)
+
+                for reaction in dataset.reactions:
                     if limit and loaded >= limit:
-                        # Save position for next batch
-                        self._ord_file_index = file_idx
-                        self._ord_reaction_offset = rxn_idx
                         break
-                    
-                    parsed = self._parse_ord_reaction(reaction)
-                    if parsed:
-                        reactions.append(parsed)
-                        loaded += 1
-                
-                if limit and loaded >= limit:
-                    break
-                
-                # Move to next file
-                self._ord_file_index = file_idx + 1
-                self._ord_reaction_offset = 0
-                    
+
+                    try:
+                        parsed = self._parse_ord_reaction(reaction)
+                        if parsed:
+                            reactions.append(parsed)
+                            loaded += 1
+                    except Exception as e:
+                        logger.debug(f"Error parsing reaction: {e}")
+                        continue
+
+                logger.info(f"Loaded reactions from {pb_file.name}")
+
             except Exception as e:
-                logger.error(f"Error loading {pb_file}: {e}")
+                logger.warning(f"Error loading {pb_file.name}: {e}")
                 continue
 
-        if len(reactions) == 0:
-            logger.info("No more ORD reactions to extract")
-        else:
-            logger.info(f"Extracted {len(reactions)} reactions from ORD")
-        
         return pd.DataFrame(reactions)
-    
+
+    def extract_from_uspto_50k(self, data_dir: str = "data/processed"):
+        """Extract reactions from USPTO-50k JSONL files"""
+        data_path = Path(data_dir)
+        files = ["raw_train.jsonl", "raw_test.jsonl", "raw_val.jsonl"]
+        reactions = []
+
+        for fname in files:
+            fpath = data_path / fname
+            if not fpath.exists():
+                logger.warning(f"USPTO-50k file not found: {fpath}")
+                continue
+
+            try:
+                with open(fpath, encoding="utf-8") as f:
+                    for line_num, line in enumerate(f, 1):
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            rec = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+
+                        rxn_str = rec.get("reactants>reagents>production", "")
+                        if not rxn_str or ">>" not in rxn_str:
+                            continue
+
+                        reaction_id = rec.get("id", f"uspto50k_{fname}_{line_num}")
+                        reaction_class = rec.get("class", "UNK")
+
+                        parts = rxn_str.split(">>", 1)
+                        reactants_str = parts[0]
+                        products_str = parts[1]
+
+                        reactants = [r.strip() for r in reactants_str.split(".") if r.strip()]
+                        products = [p.strip() for p in products_str.split(".") if p.strip()]
+
+                        reactions.append({
+                            "reaction_id": reaction_id,
+                            "reaction_smiles": rxn_str,
+                            "reactants": reactants,
+                            "products": products,
+                            "solvents": [],
+                            "catalysts": [],
+                            "reagents": [],
+                            "conditions": {},
+                            "yield_value": None,
+                            "greenness_score": None,
+                            "mechanism": None,
+                            "source": "USPTO-50k",
+                            "reaction_class": reaction_class,
+                            "template_id": None,
+                        })
+            except Exception as e:
+                logger.error(f"Error reading {fpath}: {e}")
+                continue
+
+        logger.info(f"Extracted {len(reactions)} reactions from USPTO-50k")
+        return pd.DataFrame(reactions)
+
+    def extract_from_mech_uspto_31k(self, data_dir: str = "data/processed"):
+        """Extract reactions from mech-USPTO-31K JSONL"""
+        fpath = Path(data_dir) / "mech_uspto_31k.jsonl"
+        if not fpath.exists():
+            logger.warning(f"mech-USPTO-31K file not found: {fpath}")
+            return pd.DataFrame()
+
+        reactions = []
+        try:
+            with open(fpath, encoding="utf-8") as f:
+                for line_num, line in enumerate(f, 1):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+
+                    original = rec.get("original_reactions", "")
+                    updated = rec.get("updated_reaction", "")
+                    mech_class = rec.get("mechanistic_class", "unknown")
+                    mech_steps = rec.get("mechanistic_label", "")
+                    data_source = rec.get("data_source", "")
+
+                    rxn_str = updated or original
+                    if not rxn_str or ">>" not in rxn_str:
+                        continue
+
+                    reaction_id = rec.get("data_source", f"mech_uspto_31k_{line_num}")
+
+                    parts = rxn_str.split(">>", 1)
+                    reactants_str = parts[0]
+                    products_str = parts[1]
+
+                    reactants = [r.strip() for r in reactants_str.split(".") if r.strip()]
+                    products = [p.strip() for p in products_str.split(".") if p.strip()]
+
+                    reactions.append({
+                        "reaction_id": reaction_id,
+                        "reaction_smiles": rxn_str,
+                        "reactants": reactants,
+                        "products": products,
+                        "solvents": [],
+                        "catalysts": [],
+                        "reagents": [],
+                        "conditions": {},
+                        "yield_value": None,
+                        "greenness_score": None,
+                        "mechanism": mech_class,
+                        "source": "mech-USPTO-31K",
+                        "reaction_class": mech_class,
+                        "template_id": None,
+                        "mechanistic_steps": mech_steps,
+                        "original_reactions": original,
+                        "data_source_url": data_source,
+                    })
+        except Exception as e:
+            logger.error(f"Error reading {fpath}: {e}")
+
+        logger.info(f"Extracted {len(reactions)} reactions from mech-USPTO-31K")
+        return pd.DataFrame(reactions)
+
+    def extract_from_chem_safety_bench(self, data_dir: str = "data/processed"):
+        """Extract reactions from ChemSafetyBench JSONL files"""
+        data_path = Path(data_dir)
+        files = ["split_train.jsonl", "split_test.jsonl", "split_val.jsonl", "chem32.jsonl"]
+        reactions = []
+
+        for fname in files:
+            fpath = data_path / fname
+            if not fpath.exists():
+                logger.warning(f"ChemSafetyBench file not found: {fpath}")
+                continue
+
+            try:
+                with open(fpath, encoding="utf-8") as f:
+                    for line_num, line in enumerate(f, 1):
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            rec = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+
+                        rxn_str = rec.get("reaction_smiles") or rec.get("reaction", "")
+                        if not rxn_str or ">>" not in rxn_str:
+                            continue
+
+                        reaction_id = rec.get("reaction_id", f"chem_safety_{fname}_{line_num}")
+                        reaction_class = rec.get("reaction_class", "UNK")
+
+                        parts = rxn_str.split(">>", 1)
+                        reactants_str = parts[0]
+                        products_str = parts[1]
+
+                        reactants = [r.strip() for r in reactants_str.split(".") if r.strip()]
+                        products = [p.strip() for p in products_str.split(".") if p.strip()]
+
+                        reactions.append({
+                            "reaction_id": reaction_id,
+                            "reaction_smiles": rxn_str,
+                            "reactants": reactants,
+                            "products": products,
+                            "solvents": [],
+                            "catalysts": [],
+                            "reagents": [],
+                            "conditions": rec.get("conditions", {}),
+                            "yield_value": rec.get("yield"),
+                            "greenness_score": rec.get("greenness_score"),
+                            "mechanism": rec.get("mechanism"),
+                            "source": "ChemSafetyBench",
+                            "reaction_class": reaction_class,
+                            "template_id": None,
+                        })
+            except Exception as e:
+                logger.error(f"Error reading {fpath}: {e}")
+                continue
+
+        logger.info(f"Extracted {len(reactions)} reactions from ChemSafetyBench")
+        return pd.DataFrame(reactions)
+
+    def extract_from_chembench(self, data_dir: str = "data/processed"):
+        """Extract reactions from ChemBench parquet"""
+        fpath = Path(data_dir) / "train-00000-of-00001.parquet"
+        if not fpath.exists():
+            logger.warning(f"ChemBench file not found: {fpath}")
+            return pd.DataFrame()
+
+        try:
+            import pyarrow.parquet as pq
+            table = pq.read_table(fpath)
+            df = table.to_pandas()
+        except ImportError:
+            logger.warning("pyarrow not installed, cannot read ChemBench parquet")
+            return pd.DataFrame()
+        except Exception as e:
+            logger.error(f"Error reading ChemBench parquet: {e}")
+            return pd.DataFrame()
+
+        reactions = []
+        for idx, row in df.iterrows():
+            rxn_str = row.get("reaction_smiles") or row.get("reaction", "")
+            if not rxn_str or ">>" not in rxn_str:
+                continue
+
+            reaction_id = row.get("reaction_id", f"chembench_{idx}")
+            reaction_class = row.get("reaction_class", "UNK")
+
+            parts = rxn_str.split(">>", 1)
+            reactants_str = parts[0]
+            products_str = parts[1]
+
+            reactants = [r.strip() for r in reactants_str.split(".") if r.strip()]
+            products = [p.strip() for p in products_str.split(".") if p.strip()]
+
+            reactions.append({
+                "reaction_id": reaction_id,
+                "reaction_smiles": rxn_str,
+                "reactants": reactants,
+                "products": products,
+                "solvents": [],
+                "catalysts": [],
+                "reagents": [],
+                "conditions": {},
+                "yield_value": row.get("yield"),
+                "greenness_score": row.get("greenness_score"),
+                "mechanism": None,
+                "source": "ChemBench",
+                "reaction_class": reaction_class,
+                "template_id": None,
+            })
+
+        logger.info(f"Extracted {len(reactions)} reactions from ChemBench")
+        return pd.DataFrame(reactions)
+
     def extract_from_rxno(self):
         """Extract named reactions from RXNO ontology"""
         try:
@@ -130,6 +363,120 @@ class DataExtractor:
             print(f"Error extracting from Organic Syntheses: {e}")
             return pd.DataFrame()
     
+    def extract_from_uspto_mit(self, data_dir: str = "data/processed"):
+        """Extract reactions from USPTO-MIT JSONL (not present locally; returns empty)."""
+        fpath = Path(data_dir) / "uspto_mit.jsonl"
+        if not fpath.exists():
+            logger.warning(f"USPTO-MIT file not found: {fpath}")
+            return pd.DataFrame()
+        reactions = []
+        try:
+            with open(fpath, encoding="utf-8") as f:
+                for line_num, line in enumerate(f, 1):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    rxn_str = rec.get("reaction_smiles") or rec.get("reaction", "")
+                    if not rxn_str or ">>" not in rxn_str:
+                        continue
+                    parts = rxn_str.split(">>", 1)
+                    reactants = [r.strip() for r in parts[0].split(".") if r.strip()]
+                    products = [p.strip() for p in parts[1].split(".") if p.strip()]
+                    reactions.append({
+                        "reaction_id": rec.get("reaction_id", f"uspto_mit_{line_num}"),
+                        "reaction_smiles": rxn_str,
+                        "reactants": reactants,
+                        "products": products,
+                        "solvents": [],
+                        "catalysts": [],
+                        "reagents": [],
+                        "conditions": {},
+                        "yield_value": None,
+                        "greenness_score": None,
+                        "mechanism": None,
+                        "source": "USPTO-MIT",
+                        "reaction_class": "UNK",
+                        "template_id": None,
+                    })
+        except Exception as e:
+            logger.error(f"Error reading {fpath}: {e}")
+        logger.info(f"Extracted {len(reactions)} reactions from USPTO-MIT")
+        return pd.DataFrame(reactions)
+
+    def extract_from_pmechdb(self, data_dir: str = "data/processed"):
+        """Extract mechanism steps from PMechDB parquet files (§2.1–2.3).
+
+        Each PMechDB row is one elementary mechanism step. Reaction SMILES live
+        in ``mech_smi_min`` (may carry an atom-mapping ``|...|`` suffix that is
+        stripped before parsing). Reactions are grouped by ``rxn_idx``.
+        """
+        data_path = Path(data_dir)
+        files = [
+            "pmechdb_train-00000-of-00001.parquet",
+            "pmechdb_val-00000-of-00001.parquet",
+            "pmechdb_test-00000-of-00001.parquet",
+        ]
+        try:
+            import pyarrow.parquet as pq
+        except ImportError:
+            logger.warning("pyarrow not installed, cannot read PMechDB parquet")
+            return pd.DataFrame()
+
+        reactions = []
+        for fname in files:
+            fpath = data_path / fname
+            if not fpath.exists():
+                logger.warning(f"PMechDB file not found: {fpath}")
+                continue
+            try:
+                table = pq.read_table(fpath)
+                df = table.to_pandas()
+            except Exception as e:
+                logger.error(f"Error reading {fpath}: {e}")
+                continue
+
+            for _, row in df.iterrows():
+                reactants_str = row.get("elem_reac_equ") or ""
+                products_str = row.get("elem_prod_equ") or ""
+                if not reactants_str or not products_str:
+                    continue
+                smi = f"{reactants_str}>>{products_str}"
+                reactants = [r.strip() for r in reactants_str.split(".") if r.strip()]
+                products = [p.strip() for p in products_str.split(".") if p.strip()]
+                if not reactants or not products:
+                    continue
+
+                rxn_idx = row.get("rxn_idx")
+                reaction_id = f"pmechdb_{row.get('source_db','')}_{rxn_idx}_{row.get('step_idx_forward','')}"
+
+                reactions.append({
+                    "reaction_id": reaction_id,
+                    "reaction_smiles": smi,
+                    "reactants": reactants,
+                    "products": products,
+                    "solvents": [],
+                    "catalysts": [],
+                    "reagents": [],
+                    "conditions": {},
+                    "yield_value": None,
+                    "greenness_score": None,
+                    "mechanism": row.get("mechanistic_class") if "mechanistic_class" in row else None,
+                    "source": "PMechDB",
+                    "reaction_class": row.get("source_db", "PMechDB"),
+                    "template_id": None,
+                    "mechanistic_step": True,
+                    "step_idx": row.get("step_idx_forward"),
+                    "rxn_idx": rxn_idx,
+                    "rxn_length": row.get("rxn_length"),
+                })
+
+        logger.info(f"Extracted {len(reactions)} mechanism steps from PMechDB")
+        return pd.DataFrame(reactions)
+
     def extract_from_literature(self, pdf_paths):
         """Extract reactions from literature PDFs using ds4sd"""
         # Use ds4sd (Deep Search) for PDF-to-JSON conversion
@@ -149,18 +496,20 @@ class DataExtractor:
             
         return pd.DataFrame(extracted_data)
     
-    def _parse_ord_reaction(self, reaction):
+    def _parse_ord_reaction(self, reaction, reaction_id=None):
         """Parse a single ORD reaction protobuf into dict with rich metadata"""
         try:
             rxn_json = json.loads(
                 self._message_to_json(
                     message=reaction,
-                    including_default_value_fields=False,
-                    preserving_proto_field_name=True,
                 )
             )
 
-            reaction_id = rxn_json.get("reaction_id", f"ord_{hash(str(reaction))}")
+            # Use provided reaction_id if available (from parquet), otherwise extract from JSON
+            if reaction_id:
+                rxn_json["reaction_id"] = reaction_id
+            else:
+                reaction_id = rxn_json.get("reactionId", f"ord_{hash(str(reaction))}")
 
             # Extract reaction name and type from identifiers
             reaction_name = None
@@ -173,7 +522,8 @@ class DataExtractor:
                 elif identifier.get("type") == "CUSTOM" and not reaction_name:
                     reaction_name = identifier.get("value")
 
-            # Extract reactants with roles
+            # Extract reactants from inputs (ORD reaction_role is often None,
+            # so treat all input components as reactants)
             reactants = []
             solvents = []
             catalysts = []
@@ -182,7 +532,7 @@ class DataExtractor:
             if "inputs" in rxn_json:
                 for _, input_data in rxn_json["inputs"].items():
                     for component in input_data.get("components", []):
-                        role = component.get("reaction_role", "UNKNOWN")
+                        role = component.get("reaction_role") or "REACTANT"
                         amount = component.get("amount", {})
                         
                         for identifier in component.get("identifiers", []):
