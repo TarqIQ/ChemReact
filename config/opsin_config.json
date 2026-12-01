@@ -1,0 +1,7 @@
+{
+  "tool": "OPSIN",
+  "description": "IUPAC name to structure conversion",
+  "features": [
+    "name-to-structure conversion"
+  ]
+}

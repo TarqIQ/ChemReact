@@ -1,0 +1,9 @@
+{
+  "tool": "RDKit",
+  "description": "Chemical informatics toolkit for standardization, fingerprints, atom economy",
+  "features": [
+    "standardization",
+    "fingerprints",
+    "atom economy"
+  ]
+}

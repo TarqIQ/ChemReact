@@ -1,8 +1,9 @@
-# requirements.txt
+# ChemReact — Pinned Dependencies
+# Build plan §1.3: transformers, peft, bitsandbytes, trl, accelerate (versions pinned)
 
-# Core dependencies
-torch==2.1.0
-transformers==4.35.0
+# Core ML / deep learning (pinned)
+torch==2.1.2
+transformers==4.38.0
 sentence-transformers==2.2.2
 
 # Chemical informatics
@@ -11,7 +12,7 @@ deepchem==2.7.1
 
 # Graph database
 neo4j==5.14.0
-py2neo==2021.2.3
+py2neo==2021.2.4
 
 # Data processing
 pandas==2.1.3
@@ -20,20 +21,31 @@ scikit-learn==1.3.2
 
 # Atom mapping and templates
 rxnmapper==0.3.0
-chython==1.50
+chython==3.8
 
 # API and web
 fastapi==0.104.1
 uvicorn==0.24.0
 streamlit==1.28.2
+pydantic==2.5.2
+requests==2.31.0
 
-# Training
+# Training (QLoRA per §1.3)
 peft==0.7.0
 bitsandbytes==0.41.3
 datasets==2.15.0
 accelerate==0.25.0
+trl==0.7.0
 
-# Utilities
+# Utilities (pinned)
 tqdm==4.66.1
 python-dotenv==1.0.0
 loguru==0.7.2
+pyyaml==6.0.1
+
+# Evaluation
+evaluate==0.4.0
+nltk==3.8.1
+
+# Scientific
+scipy==1.11.3

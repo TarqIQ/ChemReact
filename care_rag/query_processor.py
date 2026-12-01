@@ -1,76 +1,168 @@
 # care_rag/query_processor.py
 
-from rdkit import Chem
-from rdkit.Chem import AllChem
+"""Chemical query parsing and classification for CARE-RAG (§2.3).
+
+Classifies each query into a retrieval task type and extracts chemical entities.
+This is the first stage of the dual-classification pipeline:
+    T = f_theta(q)   (query classification)
+"""
+
+from enum import Enum
 import re
+from typing import Dict, List, Optional
+
+try:
+    from rdkit import Chem
+    RDKIT_AVAILABLE = True
+except ImportError:
+    RDKIT_AVAILABLE = False
+    Chem = None
+
+
+class QueryType(Enum):
+    """Types of chemistry queries — determines retrieval priority (§2.3)."""
+    FORWARD_PREDICTION = "forward_prediction"
+    RETROSYNTHESIS = "retrosynthesis"
+    CONDITION_OPTIMIZATION = "condition_optimization"
+    MECHANISM = "mechanism"
+    REAGENT_SELECTION = "reagent_selection"
+    GREEN_CHEMISTRY = "green_chemistry"
+    SAFETY = "safety"
+    GENERAL = "general"
+
 
 class ChemicalQueryProcessor:
-    """Process and parse chemical synthesis queries"""
-    
+    """Process and classify chemical queries.
+
+    Maps each query q to a retrieval task T via pattern matching.
+    Extracts chemical entities (SMILES, IUPAC names, reaction classes, conditions).
+    """
+
     def __init__(self):
-        self.query_types = {
-            'forward_prediction': r'(?:predict|what is|outcome|product)',
-            'retrosynthesis': r'(?:retrosynthesis|how to make|synthesis|prepare)',
-            'condition_optimization': r'(?:optimize|improve|better conditions)',
-            'mechanism': r'(?:mechanism|pathway|how does)',
-            'reagent_selection': r'(?:reagent|catalyst|what.*use)'
+        self.patterns = {
+            QueryType.FORWARD_PREDICTION: [
+                r"what is the product",
+                r"predict the outcome",
+                r"what happens when",
+                r"reaction of",
+                r"what forms when",
+                r"forward prediction",
+            ],
+            QueryType.RETROSYNTHESIS: [
+                r"how to make",
+                r"synthesize",
+                r"prepare",
+                r"synthesis of",
+                r"retrosynthesis",
+                r"synthetic route",
+                r"disconnect",
+            ],
+            QueryType.CONDITION_OPTIMIZATION: [
+                r"optimize",
+                r"improve",
+                r"better conditions",
+                r"best conditions",
+                r"increase yield",
+                r"higher yield",
+                r"optimal conditions",
+            ],
+            QueryType.MECHANISM: [
+                r"mechanism",
+                r"how does",
+                r"pathway",
+                r"steps",
+                r"intermediate",
+                r"transition state",
+                r"arrow.pushing",
+            ],
+            QueryType.REAGENT_SELECTION: [
+                r"which reagent",
+                r"what catalyst",
+                r"choose",
+                r"select",
+                r"alternative reagent",
+                r"reagent selection",
+            ],
+            QueryType.GREEN_CHEMISTRY: [
+                r"green",
+                r"sustainable",
+                r"environmentally friendly",
+                r"eco.friendly",
+                r"greener alternative",
+                r"atom economy",
+                r"e.factor",
+            ],
+            QueryType.SAFETY: [
+                r"safety",
+                r"hazard",
+                r"toxic",
+                r"dangerous",
+                r"ghs",
+                r"ghs.classif",
+                r"unsafe",
+            ],
         }
-    
-    def parse_query(self, query_text):
-        """Parse natural language query"""
-        
-        # Determine query type
-        query_type = self._classify_query_type(query_text)
-        
-        # Extract chemical entities
-        molecules = self._extract_molecules(query_text)
-        
-        # Extract constraints
-        constraints = self._extract_constraints(query_text)
-        
+
+    def process(self, query: str) -> Dict:
+        """Process and classify a chemistry query.
+
+        Returns:
+            Dict with original_query, query_type, entities, embedding-ready text.
+        """
+        query_type = self._classify_query(query)
+        entities = self._extract_entities(query)
+
         return {
-            'query_type': query_type,
-            'molecules': molecules,
-            'constraints': constraints,
-            'original_text': query_text
+            "original_query": query,
+            "query_type": query_type,
+            "entities": entities,
+            "processed_query": query,
         }
-    
-    def _classify_query_type(self, text):
-        """Classify query into task type"""
-        for qtype, pattern in self.query_types.items():
-            if re.search(pattern, text, re.IGNORECASE):
-                return qtype
-        return 'general'
-    
-    def _extract_molecules(self, text):
-        """Extract SMILES, IUPAC names, or molecular identifiers"""
-        molecules = []
-        
-        # Extract SMILES (basic pattern)
-        smiles_pattern = r'([A-Z][A-Za-z0-9@+\-\[\]\(\)=#$]*)'
-        smiles_matches = re.findall(smiles_pattern, text)
-        
-        for match in smiles_matches:
-            mol = Chem.MolFromSmiles(match)
-            if mol is not None:
-                molecules.append({
-                    'smiles': Chem.MolToSmiles(mol),
-                    'source': 'smiles'
-                })
-        
-        # Extract IUPAC names (would need NER model)
-        # For now, use placeholder
-        
-        return molecules
-    
-    def _extract_constraints(self, text):
-        """Extract synthesis constraints"""
-        constraints = {
-            'green': 'green' in text.lower() or 'sustainable' in text.lower(),
-            'fast': 'fast' in text.lower() or 'quick' in text.lower(),
-            'high_yield': 'high yield' in text.lower(),
-            'scalable': 'scale' in text.lower(),
-            'no_metals': 'metal-free' in text.lower()
+
+    def _classify_query(self, query: str) -> QueryType:
+        """Classify query type based on keyword patterns."""
+        query_lower = query.lower()
+        scores: Dict[QueryType, int] = {}
+
+        for qtype, patterns in self.patterns.items():
+            score = sum(1 for p in patterns if re.search(p, query_lower))
+            scores[qtype] = score
+
+        if max(scores.values()) > 0:
+            return max(scores, key=scores.get)
+        return QueryType.GENERAL
+
+    def _extract_entities(self, query: str) -> Dict:
+        """Extract chemical entities from query.
+
+        Uses RDKit to validate SMILES tokens and simple regex for reaction classes.
+        """
+        entities: Dict = {
+            "molecules": [],
+            "reaction_types": [],
+            "conditions": [],
         }
-        
-        return constraints
+
+        # Extract potential SMILES tokens and validate with RDKit
+        token_pattern = r"[A-Z][A-Za-z0-9@+\-\[\]\(\)=#$\\\\/\\\\.]"
+        potential_smiles = re.findall(token_pattern, query)
+        for token in potential_smiles:
+            if RDKIT_AVAILABLE and Chem is not None:
+                mol = Chem.MolFromSmiles(token)
+                if mol is not None:
+                    entities["molecules"].append(
+                        {"smiles": Chem.MolToSmiles(mol), "source": "smiles"}
+                    )
+
+        # Extract reaction class names
+        reaction_types = [
+            "heck", "suzuki", "grignard", "aldol", "diels-alder",
+            "esterification", "amide formation", "nitration", "sulfonation",
+            "hydrogenation", "oxidation", "reduction",
+        ]
+        query_lower = query.lower()
+        for rxn_type in reaction_types:
+            if rxn_type in query_lower:
+                entities["reaction_types"].append(rxn_type)
+
+        return entities

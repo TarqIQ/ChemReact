@@ -1,0 +1,8 @@
+{
+  "tool": "ChemDataExtractor",
+  "description": "NER and relation extraction",
+  "features": [
+    "Named Entity Recognition",
+    "Relation Extraction"
+  ]
+}

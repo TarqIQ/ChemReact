@@ -10,11 +10,32 @@ class GraphPopulator:
     def __init__(self, uri, user, password):
         self.driver = None
         self.connected = False
-        try:
-            self.driver = GraphDatabase.driver(uri, auth=(user, password))
-            self.connected = True
-        except Exception as e:
-            print(f"Warning: Could not connect to Neo4j at {uri}: {e}")
+        
+        # Try the given URI first, then fall back to localhost if it's a Docker IP
+        uris_to_try = [uri]
+        if "172." in uri or "10." in uri or "192." in uri:
+            uris_to_try.append("bolt://localhost:7687")
+        
+        for try_uri in uris_to_try:
+            try:
+                self.driver = GraphDatabase.driver(
+                    try_uri,
+                    auth=(user, password),
+                )
+                self.driver.verify_connectivity()
+                self.connected = True
+                print(f"Connected to Neo4j at {try_uri}")
+                break
+            except Exception as e:
+                print(f"Warning: Could not connect to Neo4j at {try_uri}: {e}")
+                if self.driver:
+                    try:
+                        self.driver.close()
+                    except Exception:
+                        pass
+                    self.driver = None
+        
+        if not self.connected:
             print("Continuing without database connectivity")
     
     def close(self):

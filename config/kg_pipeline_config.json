@@ -1,0 +1,62 @@
+{
+  "pipeline_steps": [
+    {
+      "step": 1,
+      "name": "Data Ingestion",
+      "description": "Ingest reaction data from multiple sources",
+      "source": [
+        "Lowe USPTO",
+        "USPTO-MIT",
+        "Open Reaction Database",
+        "Journal PDFs"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Preprocessing",
+      "description": "Standardize and clean reaction data",
+      "tools": [
+        "RDKit",
+        "ChemDataExtractor"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Atom Mapping",
+      "description": "Perform atom-atom mapping of reactions",
+      "tool": "RXNMapper"
+    },
+    {
+      "step": 4,
+      "name": "Template Extraction",
+      "description": "Extract retro-templates from reactions",
+      "tool": "rdchiral"
+    },
+    {
+      "step": 5,
+      "name": "Ontology Integration",
+      "description": "Integrate chemical ontologies",
+      "ontologies": [
+        "RXNO",
+        "MOP",
+        "ChEBI",
+        "CHMO",
+        "REX",
+        "UO",
+        "QUDT"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Graph Construction",
+      "description": "Construct knowledge graph from processed data"
+    }
+  ],
+  "validation": {
+    "canonical_smiles_deduplication": true,
+    "quality_checks": [
+      "data completeness",
+      "consistency checks"
+    ]
+  }
+}

@@ -389,24 +389,9 @@ def build_kg(use_neo4j=False, workers=None):
                 c = canonical.get(item[0])
                 if c:
                     src_mols[src].add(c)
-        # mechanism steps
-        if rxn.get("mechanistic_step"):
+        # mechanism steps — only count when explicitly flagged
+        if rxn.get("mechanistic_step") is True:
             src_steps[src] += 1
-        msteps = rxn.get("mechanistic_steps")
-        if msteps is None:
-            msteps = rxn.get("mechanistic_label")
-        if msteps:
-            if isinstance(msteps, str):
-                try:
-                    import ast as _ast
-                    msteps = _ast.literal_eval(msteps)
-                except Exception:
-                    msteps = None
-            if msteps:
-                try:
-                    src_steps[src] += len(msteps)
-                except TypeError:
-                    src_steps[src] += 1
         if i % 100000 == 0 or i == len(batch) or (time.time() - last_log) > 5:
             pct = i / len(batch) * 100 if len(batch) else 100
             elapsed = time.time() - t0

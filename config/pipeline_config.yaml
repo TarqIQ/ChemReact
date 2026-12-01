@@ -67,8 +67,10 @@ processing:
       enabled: true
 
 # Neo4j Configuration
+# neo4j:
+#   uri: "bolt://localhost:7687"
 neo4j:
-  uri: "bolt://localhost:7687"
+  uri: "bolt://172.17.0.2:7687"  # Replace with actual container IP
   user: "neo4j"
   password: "password"
   database: "neo4j"

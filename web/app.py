@@ -8,6 +8,10 @@ st.set_page_config(page_title="ChemReact", page_icon="⚗️", layout="wide")
 
 st.title("⚗️ ChemReact: AI-Powered Synthesis Assistant")
 
+# Initialize session state for query
+if "query_text" not in st.session_state:
+    st.session_state.query_text = ""
+
 # Sidebar
 st.sidebar.header("Settings")
 max_evidence = st.sidebar.slider("Max Evidence Items", 1, 10, 5)
@@ -16,6 +20,7 @@ show_evidence = st.sidebar.checkbox("Show Retrieved Evidence", value=True)
 # Main interface
 query = st.text_area(
     "Enter your chemistry question:",
+    value=st.session_state.query_text,
     placeholder="e.g., How can I synthesize aspirin from salicylic acid?",
     height=100
 )
@@ -58,4 +63,5 @@ examples = [
 
 for example in examples:
     if st.sidebar.button(example):
-        st.experimental_rerun()
+        st.session_state.query_text = example
+        st.rerun()

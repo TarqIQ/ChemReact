@@ -12,10 +12,18 @@ Outputs: scripts/results/t7_contamination.json
 
 import argparse
 import json
+import logging
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    stream=sys.stdout,
+    force=True,
+)
 
 from evaluation.contamination import ContaminationChecker, generate_t7_table
 
@@ -58,6 +66,9 @@ def main():
     parser = argparse.ArgumentParser(description="Contamination measurement (T7)")
     parser.add_argument("--kg-reactions", required=True,
                         help="JSON file with KG reaction SMILES list")
+    parser.add_argument("--use-lsh", action="store_true",
+                        help="Use MinHash LSH index for near-duplicate search "
+                             "(much faster for large KGs; requires datasketch)")
     args = parser.parse_args()
 
     print("=" * 60)
@@ -70,7 +81,8 @@ def main():
     kg_reactions = kg_data.get("reaction_smiles", [])
     print(f"KG reactions loaded: {len(kg_reactions)}")
 
-    checker = ContaminationChecker(kg_reaction_smiles=kg_reactions)
+    checker = ContaminationChecker(kg_reaction_smiles=kg_reactions,
+                                   use_lsh=args.use_lsh)
 
     results = []
     for set_name, path in TEST_SETS.items():

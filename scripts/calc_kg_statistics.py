@@ -76,24 +76,9 @@ def count_source(name, df, standardizer, stats, source_molecules, source_steps,
         edges += len(rxn.get("products") or [])
         edges += len(rxn.get("solvents") or [])
         edges += len(rxn.get("catalysts") or [])
-        if rxn.get("mechanistic_step"):
+        # mechanism steps — only count when explicitly flagged
+        if rxn.get("mechanistic_step") is True:
             steps += 1
-        else:
-            msteps = rxn.get("mechanistic_steps")
-            if msteps is None:
-                msteps = rxn.get("mechanistic_label")
-            if msteps:
-                if isinstance(msteps, str):
-                    try:
-                        import ast
-                        msteps = ast.literal_eval(msteps)
-                    except Exception:
-                        msteps = None
-                if msteps:
-                    try:
-                        steps += len(msteps)
-                    except TypeError:
-                        steps += 1
     stats.update(
         name,
         molecule_nodes=len(source_molecules[name]),

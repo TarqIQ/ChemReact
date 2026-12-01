@@ -1,0 +1,8 @@
+{
+  "tool": "RXNMapper",
+  "description": "Atom-atom mapping tool",
+  "features": [
+    "atom mapping",
+    "reaction classification"
+  ]
+}

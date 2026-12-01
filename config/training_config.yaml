@@ -1,0 +1,71 @@
+# ChemReact Training Configuration (§1.3)
+# QLoRA fine-tuning of Llama-3.1-8B-Instruct for chemical dialogue
+
+# Base model (gated on HuggingFace — request access before starting)
+model:
+  name: "meta-llama/Llama-3.1-8B-Instruct"
+  load_in_4bit: true
+  torch_dtype: "bf16"
+  device_map: "auto"
+
+# Quantisation: 4-bit NF4, double quantisation, bf16 compute (§1.3)
+quantization:
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bf16"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_quant_type: "nf4"
+
+# QLoRA configuration (§1.3)
+lora:
+  r: 64                          # LoRA rank
+  lora_alpha: 16                 # LoRA alpha
+  lora_dropout: 0.05             # LoRA dropout
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:                # All linear layers (§1.3)
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+# Training configuration (§1.3)
+training:
+  learning_rate: 2.0e-4          # LR 2e-4
+  lr_scheduler_type: "cosine"    # Cosine schedule
+  warmup_ratio: 0.03             # Warmup ratio 0.03
+  per_device_train_batch_size: 4 # Per-device batch size
+  gradient_accumulation_steps: 32  # Effective batch = 4 × 32 = 128 (§1.3)
+  num_train_epochs: 1
+  evaluation_strategy: "steps"
+  eval_steps: 2
+  save_steps: 10
+  logging_steps: 1
+  save_total_limit: 3
+  load_best_model_at_end: true
+  gradient_checkpointing: true   # Memory efficiency
+  fp16: false
+  bf16: true                     # bf16 compute (§1.3)
+  optim: "adamw_torch"
+  max_source_tokens_count: 1024
+  max_target_tokens_count: 2048
+
+# Seeds (§1.3): 3 seeds, report mean ± SD
+seeds: [42, 123, 456]
+
+# Hardware
+hardware:
+  gpu: "NVIDIA RTX-4080 (16 GB VRAM)"
+  qlora_sufficient: true         # QLoRA fits on one 48 GB card
+  full_finetune_needs: "~120 GB via DeepSpeed ZeRO-3 + CPU offload across 2-4 cards"
+
+# Libraries (pinned versions)
+libraries:
+  transformers: "4.38.0"
+  peft: "0.7.0"
+  bitsandbytes: "0.41.3"
+  trl: "0.7.0"
+  accelerate: "0.25.0"
+  datasets: "2.15.0"
