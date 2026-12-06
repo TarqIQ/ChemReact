@@ -22,8 +22,15 @@ from pipeline.mechanism_classification import MechanismClassifier
 from pipeline.condition_annotation import ConditionAnnotator
 from pipeline.property_scoring import PropertyScorer
 from pipeline.graph_population import GraphPopulator
+from pipeline.data_extraction import canonical_reaction_key
+
+from rdkit import Chem
+from rdkit import RDLogger
 
 logger = logging.getLogger(__name__)
+RDLogger.DisableLog("rdApp.*")
+
+
 
 
 def build_chemreact_kg(
@@ -89,7 +96,29 @@ def build_chemreact_kg(
         chemspider_reactions = extractor.extract_from_chemspider()
         orgsyn_reactions = extractor.extract_from_organic_syntheses()
         pmechdb_reactions = extractor.extract_from_pmechdb()
+        mech_index = {}
+        for _, row in mech_uspto_reactions.iterrows():
+            key = canonical_reaction_key(row.get("reaction_smiles"))
+            if key:
+                mech_index[key] = {
+                    "steps": row.get("mechanism_steps"),
+                    "mech_template": row.get("mechanism_template"),
+                }
+        logger.info("Mechanism index built: %d reactions", len(mech_index))
 
+
+        uspto50k_reactions = extractor.extract_from_uspto_50k()
+
+        uspto_keys = {
+            k for k in (canonical_reaction_key(s)
+                        for s in uspto50k_reactions["reaction_smiles"])
+            if k
+        }
+        logger.info("USPTO-50k canonical keys: %d", len(uspto_keys))
+
+        mech_uspto_reactions = extractor.extract_from_mech_uspto_31k(
+            exclude_from_holdout=uspto_keys
+        )
         batch_reactions = pd.concat(
             [
                 ord_reactions,
@@ -135,6 +164,8 @@ def build_chemreact_kg(
 
         # Save T2 stats after stage 1 so we have partial results even if pipeline times out
         stats.save(statistics_path)
+
+
 
         # ── Stage 2: Standardise structures (ChEMBL pipeline + RDKit) ──
         logger.info("Stage 2: Standardizing molecules")
@@ -307,16 +338,49 @@ def build_chemreact_kg(
         )
 
         # ── Stage 6: Attach mechanistic steps ──
-        acct.start(6, classified_count)
-        # Mechanism attachment: where a mechanism-source match exists (mech-USPTO-31K)
-        mechanism_attached = 0
-        stats.update("mech-USPTO-31K", mechanism_step_nodes=mechanism_attached)
+        # acct.start(6, classified_count)
+        # # Mechanism attachment: where a mechanism-source match exists (mech-USPTO-31K)
+        # mechanism_attached = 0
+        # stats.update("mech-USPTO-31K", mechanism_step_nodes=mechanism_attached)
 
+        # acct.finish(
+        #     6,
+        #     mechanism_attached,
+        #     lost=classified_count - mechanism_attached,
+        #     reasons=["No mechanism-source match available for most reactions"],
+        # )
+
+        acct.start(6, classified_count)
+        mechanism_attached = 0
+        mechanism_step_nodes = 0
+
+        if "mechanism_steps" not in batch_mapped_df.columns:
+            batch_mapped_df["mechanism_steps"] = None
+
+        for idx, rxn in batch_mapped_df.iterrows():
+            hit = mech_index.get(canonical_reaction_key(rxn.get("reaction_smiles")))
+            if not hit or not hit["steps"]:
+                continue
+            batch_mapped_df.at[idx, "mechanism_steps"] = hit["steps"]
+            mechanism_attached += 1
+            mechanism_step_nodes += len(hit["steps"])
+
+        stats.update("mech-USPTO-31K", mechanism_step_nodes=mechanism_step_nodes)
+
+        unmatched = classified_count - mechanism_attached
         acct.finish(
             6,
             mechanism_attached,
-            lost=classified_count - mechanism_attached,
-            reasons=["No mechanism-source match available for most reactions"],
+            lost=unmatched,
+            reasons=[
+                f"{unmatched} reactions have no mech-USPTO-31K counterpart "
+                f"(index holds {len(mech_index)} mechanism-annotated reactions)"
+            ],
+            details={"mechanism_step_nodes": mechanism_step_nodes},
+        )
+        logger.info(
+            "Stage 6: %d reactions annotated, %d mechanism-step nodes",
+            mechanism_attached, mechanism_step_nodes,
         )
 
         # ── Stage 7: Deduplicate by mapped-reaction hash ──

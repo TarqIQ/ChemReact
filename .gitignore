@@ -93,3 +93,4 @@ Desktop.ini
 # IDE
 .vscode/launch.json
 .vscode/settings.json
+data/processed/ord_data/*

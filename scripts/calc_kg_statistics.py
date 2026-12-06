@@ -97,12 +97,12 @@ def main():
     stats = SourceStatistics()
 
     # Apply pre-measured ORD.
-    for name, vals in PRE_MEASURED.items():
-        stats.update(name, **vals)
-        logging.getLogger(__name__).info(
-            f"{name}: rxn={vals['reactions']:,} mols={vals['molecule_nodes']:,} "
-            f"steps={vals['mechanism_step_nodes']:,} edges={vals['edges']:,} (pre-measured)"
-        )
+    # for name, vals in PRE_MEASURED.items():
+    #     stats.update(name, **vals)
+    #     logging.getLogger(__name__).info(
+    #         f"{name}: rxn={vals['reactions']:,} mols={vals['molecule_nodes']:,} "
+    #         f"steps={vals['mechanism_step_nodes']:,} edges={vals['edges']:,} (pre-measured)"
+    #     )
 
     source_molecules = {s: set() for s in SOURCE_ORDER}
     source_steps = {s: 0 for s in SOURCE_ORDER}
@@ -152,6 +152,27 @@ def main():
     )
     print(f"\nSaved: {RESULTS_DIR / 'kg_t2_statistics.json'}")
 
+def verify_split():
+    """Run from the repo root."""
+    from pipeline.data_extraction import DataExtractor
+    ex = DataExtractor()
+
+    uspto = ex.extract_from_uspto_50k()
+    mech = ex.extract_from_mech_uspto_31k()
+
+    import json as _json
+    held = [_json.loads(l) for l in
+            open("data/processed/mech_uspto_31k_holdout.jsonl", encoding="utf-8")]
+
+    kg_smiles = set(uspto["reaction_smiles"]) | set(mech["reaction_smiles"])
+    leak = [r for r in held if r["reaction_smiles"] in kg_smiles]
+
+    print(f"USPTO-50k loaded     {len(uspto):,}   expect ~45,009")
+    print(f"mech loaded          {len(mech):,}   expect ~28,200")
+    print(f"mech held out        {len(held):,}   expect ~3,100")
+    print(f"hold-out leaked      {len(leak)}        MUST be 0")
+    assert len(leak) == 0, "held-out reactions are in the KG"
 
 if __name__ == "__main__":
+    verify_split()
     main()

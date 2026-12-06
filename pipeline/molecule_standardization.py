@@ -4,6 +4,7 @@ from rdkit import Chem
 from rdkit.Chem import AllChem, Descriptors, rdMolDescriptors
 import json
 import logging
+from concurrent.futures import ProcessPoolExecutor
 
 logger = logging.getLogger(__name__)
 
@@ -74,3 +75,14 @@ class MoleculeStandardizer:
             'fingerprint': fingerprint,
         }
         return properties
+
+    def _standardize_one(smiles):
+        from pipeline.molecule_standardization import MoleculeStandardizer
+        return MoleculeStandardizer().standardize_smiles(smiles)
+
+
+    def standardize_smiles_batch(self, smiles_list):
+        if self.n_jobs <= 1 or len(smiles_list) < 2000:
+            return [self.standardize_smiles(s) for s in smiles_list]
+        with ProcessPoolExecutor(max_workers=self.n_jobs) as pool:
+            return list(pool.map(_standardize_one, smiles_list, chunksize=500))

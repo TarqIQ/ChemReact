@@ -3,10 +3,47 @@
 import json
 import logging
 from pathlib import Path
-
+import hashlib
 import pandas as pd
 
+from rdkit import Chem
+from rdkit import RDLogger
+
 logger = logging.getLogger(__name__)
+
+def in_holdout(key: str, frac: float = 0.10, seed: int = 20261207) -> bool:
+    """Deterministic hash split. Stable across runs and file reordering:
+    the same reaction always lands on the same side, so a rebuild cannot
+    silently leak a held-out reaction into the graph.
+    """
+    digest = hashlib.sha256(f"{seed}:{key}".encode()).hexdigest()
+    return int(digest[:8], 16) / 0xFFFFFFFF < frac
+
+def canonical_reaction_key(reaction_smiles):
+    """Map-free, order-independent canonical key for reaction matching.
+
+    Both sides of a join MUST go through this same function, or mapped and
+    unmapped strings will never match.
+    """
+    if not isinstance(reaction_smiles, str) or ">" not in reaction_smiles:
+        return None
+    parts = reaction_smiles.split(">")
+
+    def side(text):
+        frags = []
+        for frag in text.split("."):
+            if not frag:
+                continue
+            mol = Chem.MolFromSmiles(frag)
+            if mol is None:
+                return None
+            for atom in mol.GetAtoms():
+                atom.SetAtomMapNum(0)
+            frags.append(Chem.MolToSmiles(mol))
+        return ".".join(sorted(frags)) if frags else None
+
+    left, right = side(parts[0]), side(parts[-1])
+    return f"{left}>>{right}" if left and right else None
 
 class DataExtractor:
     """Extract and clean chemical reaction data from multiple sources"""
@@ -83,10 +120,22 @@ class DataExtractor:
 
         return pd.DataFrame(reactions)
 
-    def extract_from_uspto_50k(self, data_dir: str = "data/processed"):
-        """Extract reactions from USPTO-50k JSONL files"""
+    def extract_from_uspto_50k(self, data_dir: str = "data/processed",
+                            include_test: bool = False):
+        """Extract reactions from USPTO-50k JSONL files.
+
+        raw_test.jsonl is EXCLUDED by default: it is the retrosynthesis test
+        split, and loading it into the KG makes any evaluation on it, and any
+        contamination check against it, meaningless.
+        """
         data_path = Path(data_dir)
-        files = ["raw_train.jsonl", "raw_test.jsonl", "raw_val.jsonl"]
+        files = ["raw_train.jsonl", "raw_val.jsonl"]
+        if include_test:
+            files.append("raw_test.jsonl")
+            logger.warning(
+                "USPTO-50k TEST SPLIT is being loaded into the KG. "
+                "Evaluation on USPTO-50k test is contaminated."
+            )
         reactions = []
 
         for fname in files:
@@ -143,7 +192,8 @@ class DataExtractor:
         logger.info(f"Extracted {len(reactions)} reactions from USPTO-50k")
         return pd.DataFrame(reactions)
 
-    def extract_from_mech_uspto_31k(self, data_dir: str = "data/processed"):
+    def extract_from_mech_uspto_31k(self, data_dir: str = "data/processed",
+                                holdout_path: str = "data/processed/mech_uspto_31k_holdout.jsonl"):
         """Extract reactions from mech-USPTO-31K JSONL"""
         fpath = Path(data_dir) / "mech_uspto_31k.jsonl"
         if not fpath.exists():
@@ -204,7 +254,38 @@ class DataExtractor:
             logger.error(f"Error reading {fpath}: {e}")
 
         logger.info(f"Extracted {len(reactions)} reactions from mech-USPTO-31K")
-        return pd.DataFrame(reactions)
+
+        held_smiles = set()
+        hp = Path(holdout_path) if holdout_path else None
+        if hp and hp.exists():
+            with hp.open(encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    rxn = rec.get("reaction_smiles") or rec.get("updated_reaction") \
+                        or rec.get("original_reactions")
+                    if rxn:
+                        held_smiles.add(rxn)
+        else:
+            logger.warning(
+                "No hold-out file at %s -- every mechanism reaction will enter the "
+                "KG and there will be no mechanism test set. Run "
+                "scripts/make_holdout.py first.", holdout_path,
+            )
+
+        kept = [r for r in reactions if r["reaction_smiles"] not in held_smiles]
+
+        logger.info(
+            "mech-USPTO-31K: %d parsed, %d loaded, %d excluded by hold-out file",
+            len(reactions), len(kept), len(reactions) - len(kept),
+        )
+        return pd.DataFrame(kept)
+        # return pd.DataFrame(reactions)
 
     def extract_from_chem_safety_bench(self, data_dir: str = "data/processed"):
         """Extract reactions from ChemSafetyBench JSONL files"""
